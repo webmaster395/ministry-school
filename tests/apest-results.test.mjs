@@ -1,0 +1,191 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { APEST_CODES, APEST_EDITORIAL, APEST_PROFILES, rankApestScores } from "../src/lib/apest/config.ts";
+import { APEST_PRIVACY_MINIMUM, computeApestAnalytics, EMPTY_APEST_FILTERS, filterApestResults } from "../src/lib/apest/analytics.ts";
+import { createApestCsv, createApestXlsx } from "../src/lib/apest/export.ts";
+import { matchApestParticipant, normalizeApestText } from "../src/lib/apest/matching.ts";
+import { parseApestRows, readApestWorkbook, suggestApestColumnMapping } from "../src/lib/apest/import.ts";
+
+const students = [
+  { id: "camille", fullName: "Camille D’Arc", email: "camille@ministry.test" },
+  { id: "marie-1", fullName: "Marie Claire Dupont", email: "marie@ministry.test" },
+  { id: "marie-2", fullName: "Marie-Claire Dupont", email: "mc.dupont@ministry.test" },
+  { id: "joelle", fullName: "Joëlle Adedze", email: "joelle@ministry.test" },
+];
+
+test("l’adresse e-mail identique et l’identité cohérente produisent une association automatique", () => {
+  const match = matchApestParticipant({ name: "D ARC Camille", email: "CAMILLE@MINISTRY.TEST" }, students);
+  assert.equal(match.status, "automatic");
+  assert.equal(match.userId, "camille");
+});
+
+test("un nom identique avec une adresse différente reste soumis à validation", () => {
+  const match = matchApestParticipant({ name: "ADEDZE Joelle", email: "autre@example.test" }, students);
+  assert.equal(match.status, "review");
+  assert.deepEqual(match.suggestions, ["joelle"]);
+  assert.equal(match.userId, null);
+});
+
+test("les accents, majuscules, espaces et traits d’union sont normalisés", () => {
+  assert.equal(normalizeApestText("  Marie-Claire  DÜPONT "), "marie claire dupont");
+  assert.equal(normalizeApestText("Marie Claire Dupont"), "marie claire dupont");
+});
+
+test("une homonymie ne produit jamais d’association automatique", () => {
+  const match = matchApestParticipant({ name: "DUPONT Marie Claire", email: "inconnue@example.test" }, students);
+  assert.equal(match.status, "review");
+  assert.equal(match.userId, null);
+  assert.equal(match.suggestions.length, 2);
+});
+
+test("un résultat sans compte correspondant reste conservable sans association", () => {
+  const match = matchApestParticipant({ name: "Personne Introuvable", email: "introuvable@example.test" }, students);
+  assert.equal(match.status, "unmatched");
+  assert.equal(match.userId, null);
+});
+
+test("une égalité conserve toutes les sensibilités ex æquo", () => {
+  const ranking = rankApestScores({ A: 34, P: 34, E: 31, S: 31, T: 20 });
+  assert.deepEqual(ranking.dominant, ["A", "P"]);
+  assert.deepEqual(ranking.secondary, ["E", "S"]);
+});
+
+test("les cinq déclinaisons utilisent chacune la palette et le pictogramme officiels", () => {
+  for (const dominant of APEST_CODES) {
+    const scores = Object.fromEntries(APEST_CODES.map((code) => [code, code === dominant ? 40 : 10]));
+    assert.deepEqual(rankApestScores(scores).dominant, [dominant]);
+    assert.match(APEST_PROFILES[dominant].color, /^#[0-9a-f]{6}$/i);
+    assert.match(APEST_PROFILES[dominant].icon, /^\/pictos\/.+\.png$/);
+  }
+});
+
+test("la restitution enrichie conserve les contenus APEST et suit les neuf sections éditoriales", () => {
+  for (const code of APEST_CODES) {
+    const profile = APEST_PROFILES[code];
+    assert.ok(profile.description.length > 0);
+    assert.ok(profile.strengths.length > 0);
+    assert.ok(profile.watchPoints.length > 0);
+    assert.ok(profile.recognitionSigns.length > 0);
+    assert.ok(profile.christAsModel.description.length > 0);
+    assert.ok(profile.multiplication.description.length > 0);
+  }
+
+  const source = readFileSync("src/app/etudiant/identite/sensibilites-ministerielles/ResultExperience.tsx", "utf8");
+  const headings = ["Mes résultats", "Tu es sûrement…", "Te reconnais-tu ?", "Tes forces", "Tes points de vigilance", "Jésus, le modèle de cette sensibilité", "Les figures bibliques", "Pour aller plus loin", "Multiplier ta sensibilité"];
+  let cursor = -1;
+  for (const heading of headings) {
+    const next = source.indexOf(heading, cursor + 1);
+    assert.ok(next > cursor, `${heading} doit apparaître dans l’ordre demandé`);
+    cursor = next;
+  }
+  assert.match(APEST_EDITORIAL.adaptedSource, /Douglas Witherup/);
+  assert.match(APEST_EDITORIAL.adaptedSource, /chapitre 6, p\. 90-91/);
+  assert.match(APEST_EDITORIAL.openingQuote.reference, /p\. 75\. Traduction française/);
+  assert.match(APEST_EDITORIAL.leadershipQuote.reference, /p\. 86\. Traduction française/);
+  assert.doesNotMatch(source, /sourcePages|contentType|sourceRef/);
+});
+
+test("l’import CSV conserve les cinq scores d’origine et produit une empreinte stable", () => {
+  const csv = Buffer.from("Name,Email,A,P,E,S,T\nADEDZE Joëlle,adedze@example.test,22,34,18,18,34\n", "utf8");
+  const table = readApestWorkbook(csv, "resultats.csv");
+  const parsed = parseApestRows(table, suggestApestColumnMapping(table.headers));
+  assert.equal(parsed.rows.length, 1);
+  assert.deepEqual(parsed.rows[0].scores, { A: 22, P: 34, E: 18, S: 18, T: 34 });
+  assert.equal(parsed.rows[0].scoreUnit, "raw");
+  assert.equal(parsed.rows[0].testDate, null);
+  assert.equal(parsed.rows[0].fingerprint.length, 64);
+});
+
+test("l’import XLSX lit la première feuille sans convertir les scores en pourcentages", () => {
+  const workbook = `<?xml version="1.0"?><workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Résultats" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const relationships = `<?xml version="1.0"?><Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>`;
+  const sheet = `<?xml version="1.0"?><worksheet><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Name</t></is></c><c r="B1" t="inlineStr"><is><t>Email</t></is></c><c r="C1" t="inlineStr"><is><t>A</t></is></c><c r="D1" t="inlineStr"><is><t>P</t></is></c><c r="E1" t="inlineStr"><is><t>E</t></is></c><c r="F1" t="inlineStr"><is><t>S</t></is></c><c r="G1" t="inlineStr"><is><t>T</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>Camille Test</t></is></c><c r="B2" t="inlineStr"><is><t>camille@example.test</t></is></c><c r="C2"><v>29</v></c><c r="D2"><v>27</v></c><c r="E2"><v>23</v></c><c r="F2"><v>22</v></c><c r="G2"><v>25</v></c></row></sheetData></worksheet>`;
+  const archive = zipSync({
+    "xl/workbook.xml": strToU8(workbook),
+    "xl/_rels/workbook.xml.rels": strToU8(relationships),
+    "xl/worksheets/sheet1.xml": strToU8(sheet),
+  });
+  const table = readApestWorkbook(Buffer.from(archive), "resultats.xlsx");
+  const parsed = parseApestRows(table, suggestApestColumnMapping(table.headers));
+  assert.equal(parsed.rows[0].scores.A, 29);
+  assert.equal(parsed.rows[0].scoreUnit, "raw");
+});
+
+test("la lecture étudiante APEST est bornée à auth.uid et à la publication", () => {
+  const migration = readFileSync("supabase/migrations/20261209110000_apest_results.sql", "utf8");
+  assert.match(migration, /current_user_id uuid := \(select auth\.uid\(\)\)/);
+  assert.match(migration, /result\.user_id = current_user_id/);
+  assert.match(migration, /result\.publication_status = 'published'/);
+  assert.match(migration, /revoke all on public\.apest_results from public, anon, authenticated/);
+  assert.match(migration, /grant execute on function public\.student_apest_result\(\) to authenticated/);
+});
+
+test("l’administration vérifie le rôle côté serveur sur les imports et mutations", () => {
+  for (const path of ["src/app/api/admin/apest/import/route.ts", "src/app/api/admin/apest/results/route.ts"]) {
+    const source = readFileSync(path, "utf8");
+    assert.match(source, /getViewer\(\)/);
+    assert.match(source, /viewer\?\.roles\.superAdmin/);
+  }
+});
+
+test("la publication groupée ne retient que les associations validées et la dissociation dépublie", () => {
+  const source = readFileSync("src/app/api/admin/apest/results/route.ts", "utf8");
+  assert.match(source, /in\("match_status", \["automatic", "validated"\]\)/);
+  assert.match(source, /publication_status: "draft", published_at: null, published_by: null/);
+  assert.match(source, /action: "dissociated"/);
+});
+
+test("Qui je suis n’affiche le post APEST que lorsqu’un résultat existe dans le flux privé", () => {
+  const identity = readFileSync("src/app/etudiant/identite/IdentityExperience.tsx", "utf8");
+  assert.match(identity, /if \(result\.kind === "apest"\)/);
+  assert.match(identity, /sensibilites-ministerielles/);
+  assert.doesNotMatch(identity, /Aucun résultat APEST/);
+});
+
+const directoryStudents = [
+  { id: "u1", fullName: "Anne Test", email: "anne@test.fr", gender: "femme", accountStatus: "active", involvement: "manager", ministryId: "m1", ministryName: "Apôtre", serviceId: "s1", serviceName: "Accueil", groupIds: ["g1", "g2"], groupNames: ["Groupe 1", "Groupe 2"], isMinistryLead: true, isServiceLead: false },
+  { id: "u2", fullName: "Paul Test", email: "paul@test.fr", gender: "homme", accountStatus: "active", involvement: "collaborator", ministryId: "m2", ministryName: "Pasteur", serviceId: "s2", serviceName: "Communication", groupIds: ["g1"], groupNames: ["Groupe 1"], isMinistryLead: false, isServiceLead: true },
+];
+
+const analyticalResults = [
+  { id: "r1", importId: "i1", sourceRow: 2, rawName: "Anne Test", firstName: "Anne", lastName: "Test", participantEmail: "anne@test.fr", scores: { A: 40, P: 20, E: 30, S: 10, T: 15 }, scoreUnit: "raw", testDate: "2026-12-01T00:00:00.000Z", dominantCodes: ["A"], secondaryCodes: ["E"], userId: "u1", suggestedUserIds: ["u1"], matchStatus: "validated", matchReason: "Validé", matchConfidence: 1, publicationStatus: "published", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: "2026-12-02T00:00:00.000Z" },
+  { id: "r2", importId: "i1", sourceRow: 3, rawName: "Paul Test", firstName: "Paul", lastName: "Test", participantEmail: "paul@test.fr", scores: { A: 20, P: 20, E: 10, S: 35, T: 35 }, scoreUnit: "raw", testDate: null, dominantCodes: ["S", "T"], secondaryCodes: ["A", "P"], userId: "u2", suggestedUserIds: ["u2"], matchStatus: "automatic", matchReason: "Automatique", matchConfidence: 1, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
+  { id: "r3", importId: "i1", sourceRow: 4, rawName: "Sans Compte", firstName: "Sans", lastName: "Compte", participantEmail: "sans@test.fr", scores: { A: 10, P: 30, E: 20, S: 15, T: 12 }, scoreUnit: "raw", testDate: null, dominantCodes: ["P"], secondaryCodes: ["E"], userId: null, suggestedUserIds: [], matchStatus: "unmatched", matchReason: "Aucun compte", matchConfidence: null, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
+];
+
+test("les filtres de groupe ne dupliquent pas une personne appartenant à plusieurs groupes", () => {
+  const filtered = filterApestResults(analyticalResults, directoryStudents, { ...EMPTY_APEST_FILTERS, groupId: "g1" }, "all");
+  assert.deepEqual(filtered.map((result) => result.id), ["r1", "r2"]);
+  assert.equal(new Set(filtered.map((result) => result.id)).size, filtered.length);
+});
+
+test("les statistiques incluent les non associés globalement mais pas dans la démographie", () => {
+  const analytics = computeApestAnalytics(analyticalResults, directoryStudents, [{ id: "g1", name: "Groupe 1", category: "other" }]);
+  assert.equal(analytics.total, 3);
+  assert.equal(analytics.unassociated, 1);
+  assert.equal(analytics.demographics.reduce((sum, row) => sum + row.count, 0), 2);
+  assert.equal(analytics.tieCount, 1);
+  assert.equal(analytics.participationRate, 100);
+  assert.equal(APEST_PRIVACY_MINIMUM, 5);
+});
+
+test("les exports neutralisent les formules CSV et produisent un classeur XLSX valide", () => {
+  const csv = createApestCsv([["Nom", "Score"], ["=2+2", 12]]);
+  assert.match(csv, /'=2\+2/);
+  const xlsx = createApestXlsx([["Nom", "Score"], ["Anne", 12]], "Résultats");
+  const files = unzipSync(xlsx);
+  const sheet = strFromU8(files["xl/worksheets/sheet1.xml"]);
+  const workbook = strFromU8(files["xl/workbook.xml"]);
+  assert.match(sheet, /Anne/);
+  assert.match(sheet, /autoFilter/);
+  assert.match(workbook, /calcMode="autoNoTable"/);
+});
+
+test("la route d’export vérifie le rôle administrateur côté serveur", () => {
+  const source = readFileSync("src/app/api/admin/apest/export/route.ts", "utf8");
+  assert.match(source, /getViewer\(\)/);
+  assert.match(source, /viewer\?\.roles\.superAdmin/);
+  assert.match(source, /cache-control": "no-store"/);
+});

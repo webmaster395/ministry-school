@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BookOpen, Check, Grid3X3, Network, Plus } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, Check, Grid3X3, Plus } from "lucide-react";
 import { useRef, useState } from "react";
 import AvatarEditor from "@/components/AvatarEditor";
 import type { IdentityResult } from "@/lib/identity/dashboard";
 import { visibleMappProfileName } from "@/lib/mapp/visible-profile";
+import { APEST_PROFILES, formatApestCodes, parseApestScores, rankApestScores, type ApestCode } from "@/lib/apest/config";
 import styles from "./identity.module.css";
 
 export type IdentityStoryItem = {
@@ -62,10 +63,6 @@ const mappImages: Record<string, string> = {
   analyste: "/apps/profil-mapp/images/profile-cards/moise-hero-hd-v2.webp",
 };
 
-const resultContent = {
-  apest: { eyebrow: "Profil APEST", title: "Mon profil APEST", icon: Network },
-} as const;
-
 const resultArtwork = {
   fruit: {
     title: "Fruit de l’Esprit",
@@ -99,7 +96,7 @@ const resultArtwork = {
   },
 } as const;
 
-function ResultPost({ result, firstName, toolArtwork }: { result: IdentityResult; firstName: string; toolArtwork?: Props["toolArtwork"] }) {
+function ResultPost({ result, firstName, toolArtwork, apestHref }: { result: IdentityResult; firstName: string; toolArtwork?: Props["toolArtwork"]; apestHref?: string }) {
   if (result.kind === "heroes-motors") {
     return (
       <Link
@@ -143,6 +140,32 @@ function ResultPost({ result, firstName, toolArtwork }: { result: IdentityResult
     );
   }
 
+  if (result.kind === "apest") {
+    const scores = parseApestScores(result.results && typeof result.results === "object" ? (result.results as { scores?: unknown }).scores : null);
+    const ranking = scores ? rankApestScores(scores) : { dominant: (result.primaryCodes ?? [result.primaryCode].filter(Boolean)) as ApestCode[], secondary: (result.secondaryCodes ?? [result.secondaryCode].filter(Boolean)) as ApestCode[] };
+    const dominant = ranking.dominant.length ? ranking.dominant : ["A" as const];
+    const lead = APEST_PROFILES[dominant[0]];
+    const centralTitle = dominant.length === 1 ? <>Ma sensibilité<br />{lead.shortLabel}</> : <>Mes sensibilités<br />{formatApestCodes(dominant)}</>;
+    const secondaryLabel = ranking.secondary.length
+      ? `${ranking.secondary.length > 1 ? "Sensibilités secondaires" : "Sensibilité secondaire"} : ${formatApestCodes(ranking.secondary)}`
+      : "";
+    const secondary = dominant.length > 1 ? `Ex æquo${secondaryLabel ? `. ${secondaryLabel}` : ""}` : secondaryLabel;
+    return <Link
+      className={`${styles.post} ${styles.apestPost} ${dominant.length > 1 ? styles.apestTie : ""}`}
+      href={apestHref ?? "/etudiant/identite/sensibilites-ministerielles"}
+      aria-label="Ouvrir mes sensibilités ministérielles"
+      style={{ "--apest-bg": lead.color, "--apest-ink": lead.ink } as React.CSSProperties}
+    >
+      <Image className={styles.apestIcon} src={lead.icon} alt="" width={192} height={192} />
+      <span className={styles.apestCopy}>
+        <span className={styles.apestKicker}>Ministère</span>
+        <strong>{centralTitle}</strong>
+        <small>{secondary}</small>
+      </span>
+      <span className={styles.apestArrow} aria-hidden="true"><ArrowRight /></span>
+    </Link>;
+  }
+
   if (result.kind in resultArtwork) {
     const baseArtwork = resultArtwork[result.kind as keyof typeof resultArtwork];
     const override = result.kind === "fruit" || result.kind === "gifts" || result.kind === "skills" ? toolArtwork?.[result.kind] : undefined;
@@ -166,19 +189,7 @@ function ResultPost({ result, firstName, toolArtwork }: { result: IdentityResult
     );
   }
 
-  const content = resultContent.apest;
-  const Icon = content.icon;
-  return (
-    <Link className={`${styles.post} ${styles.editorialPost}`} href="/apps" aria-label={`Ouvrir ${content.title}`}>
-      <span className={styles.postPattern} aria-hidden="true" />
-      <span className={styles.postIcon} aria-hidden="true"><Icon /></span>
-      <span className={styles.postCopy}>
-        <span className={styles.postKicker}>{content.eyebrow}</span>
-        <strong>{content.title}</strong>
-        <span className={styles.openPost}>Voir le résultat <ArrowRight size={15} /></span>
-      </span>
-    </Link>
-  );
+  return null;
 }
 
 function TodoPost({ item, onOpen }: { item: IdentityTodoItem; onOpen: () => void }) {
@@ -323,7 +334,7 @@ export default function IdentityExperience(props: Props) {
               onOpen={() => setHiddenTodoKeys((current) => new Set(current).add(item.key))}
             />
           ) : (
-            <ResultPost key={item.key} result={item.result} firstName={firstName} toolArtwork={props.toolArtwork} />
+            <ResultPost key={item.key} result={item.result} firstName={firstName} toolArtwork={props.toolArtwork} apestHref={props.userId === "preview-user" ? "/preview/sensibilites-ministerielles" : undefined} />
           ))}</div>
         ) : (
           <div className={styles.empty}>

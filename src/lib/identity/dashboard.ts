@@ -9,6 +9,8 @@ export type IdentityResult = {
   resultRevisionId?: string;
   primaryCode?: string | null;
   secondaryCode?: string | null;
+  primaryCodes?: string[];
+  secondaryCodes?: string[];
   tieBreakRequired?: boolean;
   native?: boolean;
   legacy?: boolean;

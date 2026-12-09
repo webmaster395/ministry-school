@@ -280,7 +280,7 @@ export default async function StudentIdentityPage() {
   ];
   const visibleTools = tools;
   const accessibleResultKinds = new Set(visibleTools.flatMap(providerKinds));
-  const visibleResults = allResults.filter((result) => !controlledResultKinds.has(result.kind) || accessibleResultKinds.has(result.kind));
+  const visibleResults = allResults.filter((result) => result.kind === "apest" || !controlledResultKinds.has(result.kind) || accessibleResultKinds.has(result.kind));
   const completedKinds = new Set(visibleResults.map((result) => result.kind));
   const progressByApp = new Map((progress as ToolProgress[]).map((item) => [item.app_id, item]));
   const todoItems = buildTodoItems(visibleTools, completedKinds, progressByApp);

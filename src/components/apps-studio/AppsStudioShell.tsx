@@ -14,6 +14,7 @@ export default function AppsStudioShell({
   appIconUrl = "/apps/generopoly.png",
   hasResults = true,
   hasEditor = true,
+  hasSettings = true,
 }: {
   children: React.ReactNode;
   active: StudioTab;
@@ -23,6 +24,7 @@ export default function AppsStudioShell({
   appIconUrl?: string | null;
   hasResults?: boolean;
   hasEditor?: boolean;
+  hasSettings?: boolean;
 }) {
   return <div data-tools-section={active}>
       {appTab && (
@@ -30,7 +32,7 @@ export default function AppsStudioShell({
           <Link href="/gestion/admin?onglet=contenus&contenu=outils" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-foreground"><ArrowLeft size={14} /> Outils et ressources</Link>
           <div className="mt-4 flex items-center gap-3">{appIconUrl ? <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-background"><img src={appIconUrl} alt="" className="h-full w-full object-contain" /></span> : <span className="grid h-11 w-11 place-items-center rounded-xl bg-background font-title text-xl">{appName.slice(0, 1)}</span>}<h1 className="font-title text-3xl font-normal sm:text-4xl">{appName}</h1></div>
           <nav className="mt-5 flex gap-2 overflow-x-auto pb-4" aria-label={`Navigation ${appName}`}>
-            <AppLink href={`/admin/apps/${appSlug}/settings`} active={appTab === "settings"}>Paramètres</AppLink>
+            {hasSettings && <AppLink href={`/admin/apps/${appSlug}/settings`} active={appTab === "settings"}>Paramètres</AppLink>}
             {hasResults && <AppLink href={`/admin/apps/${appSlug}/results`} active={appTab === "results"}>Résultats</AppLink>}
             {hasEditor && <AppLink href={`/admin/apps/${appSlug}/editor`} active={appTab === "editor"}>Édition</AppLink>}
             {appSlug === "generopoly" && <Link aria-label={`Projeter les résultats de ${appName}`} className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#20302e] px-4 py-2 text-sm font-semibold text-[#fbeeda]" href="/admin/apps/generopoly/projection" target="_blank"><Presentation size={15} /> Projeter</Link>}
