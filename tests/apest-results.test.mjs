@@ -52,12 +52,13 @@ test("une égalité conserve toutes les sensibilités ex æquo", () => {
   assert.deepEqual(ranking.secondary, ["E", "S"]);
 });
 
-test("les cinq déclinaisons utilisent chacune la palette et le pictogramme officiels", () => {
+test("les cinq déclinaisons utilisent chacune la palette, le pictogramme et le visuel officiels", () => {
   for (const dominant of APEST_CODES) {
     const scores = Object.fromEntries(APEST_CODES.map((code) => [code, code === dominant ? 40 : 10]));
     assert.deepEqual(rankApestScores(scores).dominant, [dominant]);
     assert.match(APEST_PROFILES[dominant].color, /^#[0-9a-f]{6}$/i);
     assert.match(APEST_PROFILES[dominant].icon, /^\/pictos\/.+\.png$/);
+    assert.match(APEST_PROFILES[dominant].artwork, /^\/ministeres\/.+-v2\.jpg$/);
   }
 });
 

@@ -145,6 +145,21 @@ function ResultPost({ result, firstName, toolArtwork, apestHref }: { result: Ide
     const ranking = scores ? rankApestScores(scores) : { dominant: (result.primaryCodes ?? [result.primaryCode].filter(Boolean)) as ApestCode[], secondary: (result.secondaryCodes ?? [result.secondaryCode].filter(Boolean)) as ApestCode[] };
     const dominant = ranking.dominant.length ? ranking.dominant : ["A" as const];
     const lead = APEST_PROFILES[dominant[0]];
+    if (dominant.length === 1) {
+      return <Link
+        className={`${styles.post} ${styles.apestArtworkPost}`}
+        href={apestHref ?? "/etudiant/identite/sensibilites-ministerielles"}
+        aria-label={`Ouvrir mes sensibilités ministérielles : ${lead.label}`}
+      >
+        <Image
+          className={styles.apestArtwork}
+          src={lead.artwork}
+          alt=""
+          fill
+          sizes="(max-width: 767px) 33vw, 320px"
+        />
+      </Link>;
+    }
     const centralTitle = dominant.length === 1 ? <>Ma sensibilité<br />{lead.shortLabel}</> : <>Mes sensibilités<br />{formatApestCodes(dominant)}</>;
     const secondaryLabel = ranking.secondary.length
       ? `${ranking.secondary.length > 1 ? "Sensibilités secondaires" : "Sensibilité secondaire"} : ${formatApestCodes(ranking.secondary)}`
