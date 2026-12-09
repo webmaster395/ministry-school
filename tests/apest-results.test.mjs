@@ -7,6 +7,7 @@ import { APEST_PRIVACY_MINIMUM, computeApestAnalytics, EMPTY_APEST_FILTERS, filt
 import { createApestCsv, createApestXlsx } from "../src/lib/apest/export.ts";
 import { matchApestParticipant, normalizeApestText } from "../src/lib/apest/matching.ts";
 import { parseApestRows, readApestWorkbook, suggestApestColumnMapping } from "../src/lib/apest/import.ts";
+import { APEST_COMBINATIONS, APEST_REPORT_PROFILES, getApestCombination, validateApestCombinationCoverage } from "../src/lib/apest/report-content.ts";
 
 const students = [
   { id: "camille", fullName: "Camille D’Arc", email: "camille@ministry.test" },
@@ -62,30 +63,50 @@ test("les cinq déclinaisons utilisent chacune la palette, le pictogramme et le 
   }
 });
 
-test("la restitution enrichie conserve les contenus APEST et suit les neuf sections éditoriales", () => {
+test("la restitution enrichie conserve les contenus APEST et suit le parcours éditorial demandé", () => {
   for (const code of APEST_CODES) {
     const profile = APEST_PROFILES[code];
+    const report = APEST_REPORT_PROFILES[code];
     assert.ok(profile.description.length > 0);
     assert.ok(profile.strengths.length > 0);
     assert.ok(profile.watchPoints.length > 0);
     assert.ok(profile.recognitionSigns.length > 0);
     assert.ok(profile.christAsModel.description.length > 0);
     assert.ok(profile.multiplication.description.length > 0);
+    assert.equal(report.keywords.length, 10);
+    assert.ok(report.overview.length >= 2);
+    assert.ok(report.blindSpots.length >= 4);
   }
 
   const source = readFileSync("src/app/etudiant/identite/sensibilites-ministerielles/ResultExperience.tsx", "utf8");
-  const headings = ["Mes résultats", "Tu es sûrement…", "Te reconnais-tu ?", "Tes forces", "Tes points de vigilance", "Jésus, le modèle de cette sensibilité", "Les figures bibliques", "Pour aller plus loin", "Multiplier ta sensibilité"];
-  let cursor = -1;
+  const headings = ["Mon profil APEST", "Mes cinq sensibilités ministérielles", "La complémentarité de mes deux sensibilités", "Jésus, le modèle des cinq sensibilités", "Grandir dans mon appel"];
   for (const heading of headings) {
-    const next = source.indexOf(heading, cursor + 1);
-    assert.ok(next > cursor, `${heading} doit apparaître dans l’ordre demandé`);
-    cursor = next;
+    assert.ok(source.includes(heading), `${heading} doit apparaître dans la restitution`);
   }
   assert.match(APEST_EDITORIAL.adaptedSource, /Douglas Witherup/);
-  assert.match(APEST_EDITORIAL.adaptedSource, /chapitre 6, p\. 90-91/);
-  assert.match(APEST_EDITORIAL.openingQuote.reference, /p\. 75\. Traduction française/);
-  assert.match(APEST_EDITORIAL.leadershipQuote.reference, /p\. 86\. Traduction française/);
+  assert.match(source, /Ma sensibilité \{rank\}/);
+  assert.match(source, /Scores APEST sur 50/);
+  assert.match(readFileSync("src/lib/apest/report-content.ts", "utf8"), /Aucun texte du rapport commercial n’est reproduit ou traduit littéralement/);
   assert.doesNotMatch(source, /sourcePages|contentType|sourceRef/);
+  assert.doesNotMatch(source, /[–—]/);
+});
+
+test("les vingt combinaisons ordonnées disposent chacune d’une restitution spécifique", () => {
+  assert.equal(Object.keys(APEST_COMBINATIONS).length, 20);
+  assert.equal(validateApestCombinationCoverage(), true);
+  for (const dominant of APEST_CODES) {
+    for (const secondary of APEST_CODES) {
+      if (dominant === secondary) continue;
+      const combination = getApestCombination(dominant, secondary);
+      assert.ok(combination, `${dominant}_${secondary} doit exister`);
+      assert.equal(combination.dominant, dominant);
+      assert.equal(combination.secondary, secondary);
+      assert.ok(combination.description.length >= 2);
+      assert.equal(combination.contributions.length, 3);
+      assert.equal(combination.tensions.length, 3);
+      assert.equal(combination.growthQuestions.length, 3);
+    }
+  }
 });
 
 test("l’import CSV conserve les cinq scores d’origine et produit une empreinte stable", () => {

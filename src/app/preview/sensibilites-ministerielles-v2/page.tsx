@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { StudentApestResult } from "@/lib/apest/student";
-import PrototypeResultExperience from "./PrototypeResultExperience";
+import ApestResultExperience from "@/app/etudiant/identite/sensibilites-ministerielles/ResultExperience";
 
 const previewResult: StudentApestResult = {
   id: "preview-apest-report-v2",
@@ -15,5 +15,5 @@ const previewResult: StudentApestResult = {
 
 export default function ApestReportPrototypePage() {
   if (process.env.VERCEL_ENV === "production") notFound();
-  return <PrototypeResultExperience result={previewResult} />;
+  return <ApestResultExperience result={previewResult} backHref="/preview/mon-identite" preview />;
 }

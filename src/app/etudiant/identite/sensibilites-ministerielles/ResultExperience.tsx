@@ -1,97 +1,322 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { APEST_CODES, APEST_EDITORIAL, APEST_PROFILES, formatApestCodes, type ApestCode } from "@/lib/apest/config";
+import { BookOpenText, Compass, HeartHandshake, Lightbulb, Sprout } from "lucide-react";
+import {
+  APEST_CODES,
+  APEST_PROFILES,
+  formatApestCodes,
+  type ApestCode,
+  type ApestScoreUnit,
+} from "@/lib/apest/config";
+import {
+  APEST_REPORT_PROFILES,
+  APEST_REPORT_SOURCE_NOTE,
+  getApestCombination,
+  type ApestCombination,
+} from "@/lib/apest/report-content";
 import type { StudentApestResult } from "@/lib/apest/student";
 import styles from "./result.module.css";
 
-type Props = { result: StudentApestResult; backHref?: string };
+type Props = { result: StudentApestResult; backHref?: string; preview?: boolean };
 
-export default function ApestResultExperience({ result, backHref = "/etudiant/identite" }: Props) {
+export default function ApestResultExperience({ result, backHref = "/etudiant/identite", preview = false }: Props) {
   const dominantCodes = result.dominantCodes.length ? result.dominantCodes : ["A" as const];
-  const dominant = APEST_PROFILES[dominantCodes[0]];
-  const detailedCodes = [...new Set([...dominantCodes, ...result.secondaryCodes])];
+  const secondaryCodes = result.secondaryCodes;
+  const dominantCode = dominantCodes[0];
+  const secondaryCode = secondaryCodes[0] ?? APEST_CODES.find((code) => code !== dominantCode) ?? "T";
+  const combination = dominantCodes.length === 1 && secondaryCodes.length === 1
+    ? getApestCombination(dominantCode, secondaryCode)
+    : null;
   const orderedScores = APEST_CODES.map((code) => ({ code, score: Number(result.scores[code]) }))
     .sort((left, right) => right.score - left.score || APEST_CODES.indexOf(left.code) - APEST_CODES.indexOf(right.code));
-  const maxScore = Math.max(...orderedScores.map((item) => item.score), 1);
 
-  return <main className={styles.page} style={{ "--dominant": dominant.color, "--dominant-ink": dominant.ink } as React.CSSProperties}>
-    <header className={styles.hero}>
-      <Link href={backHref} className={styles.back}><ArrowLeft size={16} /> Qui je suis</Link>
-      <span className={styles.heroRings} aria-hidden="true" />
-      <Image className={styles.heroIcon} src={dominant.icon} alt="" width={192} height={192} priority />
-      <div className={styles.heroCopy}><p>Ministère</p><h1>{result.firstName}, voici tes sensibilités ministérielles.</h1><span>Découvre comment tes sensibilités peuvent s’exprimer et contribuer à la mission de l’Église.</span></div>
-      <div className={styles.leadingProfiles}>
-        <ProfileSummary label={dominantCodes.length > 1 ? "Sensibilités dominantes" : "Sensibilité dominante"} codes={dominantCodes} />
-        {result.secondaryCodes.length ? <ProfileSummary label={result.secondaryCodes.length > 1 ? "Sensibilités secondaires" : "Sensibilité secondaire"} codes={result.secondaryCodes} /> : null}
-      </div>
+  return <main className={styles.page}>
+    <header className={styles.siteHeader}>
+      <Link href={backHref}>Retour à Qui je suis</Link>
+      <span>{preview ? "Prototype de restitution" : "Ministry School"}</span>
     </header>
 
-    <section className={styles.results} aria-labelledby="apest-scores-title">
-      <SectionHeading index="01" title="Mes résultats" id="apest-scores-title">Les scores sont classés du plus élevé au plus faible. Ils restent exprimés dans l’unité du test d’origine.</SectionHeading>
-      <div className={styles.bars}>{orderedScores.map(({ code, score }, index) => {
-        const profile = APEST_PROFILES[code];
-        const width = result.scoreUnit === "percentage" ? Math.min(score, 100) : score / maxScore * 100;
-        return <div className={`${styles.barRow} ${index < dominantCodes.length + result.secondaryCodes.length ? styles.barLeading : ""}`} key={code}>
-          <div className={styles.barLabel}><span><Image src={profile.icon} alt="" width={34} height={34} /><strong>{profile.label}</strong></span><b>{score}{result.scoreUnit === "percentage" ? " %" : ""}</b></div>
-          <div className={styles.track} aria-hidden="true"><span style={{ width: `${width}%`, backgroundColor: profile.color }} /></div>
-        </div>;
-      })}</div>
+    <section className={styles.intro} aria-labelledby="report-title">
+      <p className={styles.eyebrow}>Mon profil APEST</p>
+      <h1 id="report-title">{combination?.headline ?? `${result.firstName}, découvre la complémentarité de tes sensibilités.`}</h1>
+      <p>{combination?.summary ?? "Plusieurs sensibilités arrivent au même niveau. Elles sont présentées sans leur imposer une hiérarchie artificielle."}</p>
     </section>
 
-    <EditorialQuote quote={APEST_EDITORIAL.openingQuote} />
-
-    <section className={styles.understand} aria-label="Comprendre mes sensibilités">
-      <p className={styles.readingNote}>Ces repères décrivent des tendances possibles. Ils ne t’enferment pas dans une identité ou une fonction.</p>
-      <div className={styles.profileDetails}>{detailedCodes.map((code, index) => <ProfileDetail key={code} code={code} score={result.scores[code]} unit={result.scoreUnit} rank={index < dominantCodes.length ? "dominante" : "secondaire"} />)}</div>
+    <section className={styles.leadingProfiles} aria-label="Mes deux sensibilités principales">
+      <LeadingProfileCard
+        code={dominantCode}
+        label={dominantCodes.length > 1 ? "Sensibilités dominantes ex æquo" : "Sensibilité dominante"}
+        score={result.scores[dominantCode]}
+        unit={result.scoreUnit}
+      />
+      <LeadingProfileCard
+        code={secondaryCode}
+        label={secondaryCodes.length > 1 ? "Sensibilités secondaires ex æquo" : "Sensibilité secondaire"}
+        score={result.scores[secondaryCode]}
+        unit={result.scoreUnit}
+        secondary
+      />
     </section>
 
-    <section className={styles.multiplicationConclusion}>
-      <EditorialQuote quote={APEST_EDITORIAL.leadershipQuote} compact />
-      <div className={styles.multiplicationConclusionCopy}>
-        <p>Ensemble</p><h2>{APEST_EDITORIAL.multiplicationConclusion.title}</h2><span>{APEST_EDITORIAL.multiplicationConclusion.description}</span>
-        <ul>{APEST_EDITORIAL.multiplicationConclusion.questions.map((question) => <li key={question}>{question}</li>)}</ul>
-        <cite>{APEST_EDITORIAL.multiplicationConclusion.reference}</cite>
+    <section className={styles.profileOpening} aria-labelledby="profile-heading">
+      <SectionHeading eyebrow="Mon profil APEST" title={combination?.name ?? "Un profil aux sensibilités ex æquo"} id="profile-heading" />
+      <div className={styles.profileOpeningGrid}>
+        <div className={styles.profileOpeningCopy}>
+          {(combination?.description ?? [
+            `Tes sensibilités ${formatApestCodes(dominantCodes)} partagent le score le plus élevé. Chacune apporte une lecture importante de ta manière de contribuer.`,
+            "Cette égalité n’est pas résolue arbitrairement. Elle t’invite à observer ce qui se manifeste selon les contextes, les responsabilités et les saisons.",
+          ]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        <aside className={styles.signaturePanel}>
+          <span>Ta signature</span>
+          <strong>{formatApestCodes(dominantCodes)}</strong>
+          <i>avec</i>
+          <strong>{formatApestCodes(secondaryCodes)}</strong>
+          <p>Les résultats décrivent des sensibilités ministérielles, pas une identité figée ni une fonction automatique.</p>
+        </aside>
       </div>
     </section>
 
-    <footer className={styles.conclusion}>
-      <p>Conclusion</p><h2>Cinq sensibilités, un seul corps.</h2>
-      <div><p>Tes résultats constituent un outil pour mieux comprendre tes sensibilités ministérielles. Ils ne définissent ni ton identité, ni ta valeur, ni ta fonction dans l’Église.</p><p>Chaque sensibilité contribue à l’édification du corps du Christ et trouve sa richesse dans sa complémentarité avec les autres.</p></div>
-      <cite>Éphésiens 4.11-13</cite><Link href={backHref}>Retour à Qui je suis <ArrowRight size={16} /></Link>
+    <section className={styles.resultsSection} aria-labelledby="scores-heading">
+      <SectionHeading eyebrow="Mes cinq sensibilités ministérielles" title="Une lecture d’ensemble, sans recalcul" id="scores-heading">
+        Les scores sont présentés dans l’unité du test d’origine et classés du plus élevé au plus faible.
+      </SectionHeading>
+      <div className={styles.resultsGrid}>
+        <div className={styles.scoreList} aria-label={result.scoreUnit === "raw" ? "Scores APEST sur 50" : "Scores APEST en pourcentage"}>
+          {orderedScores.map(({ code, score }) => <ScoreRow
+            code={code}
+            key={code}
+            score={score}
+            unit={result.scoreUnit}
+            rank={dominantCodes.includes(code) ? "dominante" : secondaryCodes.includes(code) ? "secondaire" : undefined}
+          />)}
+        </div>
+        <ScoreSignature scores={orderedScores} unit={result.scoreUnit} />
+      </div>
+    </section>
+
+    <ProfilePortrait code={dominantCode} rank="dominante" score={result.scores[dominantCode]} unit={result.scoreUnit} />
+    <ProfilePortrait code={secondaryCode} rank="secondaire" score={result.scores[secondaryCode]} unit={result.scoreUnit} secondary />
+
+    <CombinationSection combination={combination} dominant={dominantCode} secondary={secondaryCode} />
+
+    <section className={styles.jesusSection} aria-labelledby="jesus-heading">
+      <SectionHeading eyebrow="Jésus, le modèle des cinq sensibilités" title="Regarder à Jésus avant de regarder à un profil" id="jesus-heading">
+        Les sensibilités ne sont pas des titres à revendiquer. Elles trouvent leur mesure et leur unité dans la manière de servir de Jésus.
+      </SectionHeading>
+      <div className={styles.jesusGrid}>
+        {[dominantCode, secondaryCode].filter((code, index, list) => list.indexOf(code) === index).map((code) => {
+          const profile = APEST_PROFILES[code];
+          return <article key={code} style={{ "--profile": profile.color } as React.CSSProperties}>
+            <Image src={profile.icon} alt="" width={48} height={48} />
+            <p>{profile.label}</p>
+            <h3>{profile.christAsModel.description}</h3>
+            <cite>{profile.christAsModel.reference}</cite>
+            <span>Figures bibliques : {profile.biblicalExamples.join(" et ")}</span>
+          </article>;
+        })}
+      </div>
+    </section>
+
+    <GrowthSection dominant={dominantCode} secondary={secondaryCode} combination={combination} />
+
+    <footer className={styles.footer}>
+      <p className={styles.eyebrow}>Un outil de discernement, pas une étiquette</p>
+      <h2>Cinq sensibilités, un seul corps.</h2>
+      <div>
+        <p>Tes résultats éclairent certaines tendances ministérielles. Ils ne définissent ni ton identité, ni ta valeur, ni ta fonction dans l’Église.</p>
+        <p>Chaque sensibilité contribue à l’édification du corps du Christ et trouve sa richesse dans sa complémentarité avec les autres.</p>
+      </div>
+      <cite>Éphésiens 4.11-13</cite>
+      <details>
+        <summary>Sources éditoriales</summary>
+        <p>{APEST_REPORT_SOURCE_NOTE.internal}</p>
+        <p>{APEST_REPORT_SOURCE_NOTE.douglas}</p>
+        <p>{APEST_REPORT_SOURCE_NOTE.fiveQ}</p>
+      </details>
+      <Link href={backHref}>Retour à Qui je suis</Link>
     </footer>
   </main>;
 }
 
-function SectionHeading({ index, title, id, children }: { index: string; title: string; id: string; children: React.ReactNode }) {
-  return <div className={styles.sectionHeading}><p>{index}</p><div><h2 id={id}>{title}</h2><span>{children}</span></div></div>;
-}
-
-function ProfileSummary({ label, codes }: { label: string; codes: ApestCode[] }) {
-  return <div><span>{label}</span><strong>{formatApestCodes(codes)}</strong></div>;
-}
-
-function EditorialQuote({ quote, compact = false }: { quote: { text: string; author: string; reference: string }; compact?: boolean }) {
-  return <figure className={`${styles.editorialQuote} ${compact ? styles.editorialQuoteCompact : ""}`}><blockquote>« {quote.text} »</blockquote><figcaption><strong>{quote.author}</strong><span>{quote.reference}</span></figcaption></figure>;
-}
-
-function ProfileDetail({ code, score, unit, rank }: { code: ApestCode; score: number; unit: "raw" | "percentage"; rank: "dominante" | "secondaire" }) {
+function LeadingProfileCard({ code, label, score, unit, secondary = false }: { code: ApestCode; label: string; score: number; unit: ApestScoreUnit; secondary?: boolean }) {
   const profile = APEST_PROFILES[code];
-  return <article className={styles.profileDetail} style={{ "--profile": profile.color, "--profile-ink": profile.ink } as React.CSSProperties}>
-    <header><Image src={profile.icon} alt="" width={88} height={88} /><div><p>Sensibilité {rank}</p><h3>{profile.label}</h3><span>{profile.subtitle} · Score : {score}{unit === "percentage" ? " %" : ""}</span></div></header>
-    <div className={styles.profileFlow}>
-      <ProfileSection index="02" title="Tu es sûrement…"><p>{profile.description}</p></ProfileSection>
-      <ProfileSection index="03" title="Te reconnais-tu ?" tone="recognition"><ul>{profile.recognitionSigns.map((item) => <li key={item}>{item}</li>)}</ul><small>{APEST_EDITORIAL.adaptedSource}</small></ProfileSection>
-      <ProfileSection index="04" title="Tes forces"><ul>{profile.strengths.map((item) => <li key={item}>{item}</li>)}</ul></ProfileSection>
-      <ProfileSection index="05" title="Tes points de vigilance"><ul>{profile.watchPoints.map((item) => <li key={item}>{item}</li>)}</ul></ProfileSection>
-      <ProfileSection index="06" title="Jésus, le modèle de cette sensibilité" tone="christ"><p>{profile.christAsModel.description}</p><cite>{profile.christAsModel.reference}</cite></ProfileSection>
-      <ProfileSection index="07" title="Les figures bibliques"><p className={styles.figures}>{profile.biblicalExamples.join(" et ")}.</p></ProfileSection>
-      <ProfileSection index="08" title="Pour aller plus loin" tone="reflection"><p>{profile.reflection}</p></ProfileSection>
-      <ProfileSection index="09" title="Multiplier ta sensibilité" tone="multiplication"><p>{profile.multiplication.description}</p><strong>{profile.multiplication.question}</strong><small>{APEST_EDITORIAL.adaptedSource}</small></ProfileSection>
+  return <article className={`${styles.leadingCard} ${secondary ? styles.leadingCardSecondary : ""}`} style={{ "--profile": profile.color, "--ink": profile.ink } as React.CSSProperties}>
+    <div className={styles.leadingArtwork}>
+      <Image src={profile.artwork} alt={profile.label} fill priority sizes="(max-width: 720px) 40vw, 220px" />
+    </div>
+    <div className={styles.leadingCopy}>
+      <span>{label}</span>
+      <h2>{profile.shortLabel}</h2>
+      <strong>{formatScore(score, unit)}</strong>
+      <p>{profile.subtitle}</p>
     </div>
   </article>;
 }
 
-function ProfileSection({ index, title, tone, children }: { index: string; title: string; tone?: "recognition" | "christ" | "reflection" | "multiplication"; children: React.ReactNode }) {
-  return <section className={`${styles.profileSection} ${tone ? styles[tone] : ""}`}><div className={styles.profileSectionTitle}><span>{index}</span><h4>{title}</h4></div><div className={styles.profileSectionBody}>{children}</div></section>;
+function ScoreRow({ code, score, unit, rank }: { code: ApestCode; score: number; unit: ApestScoreUnit; rank?: "dominante" | "secondaire" }) {
+  const profile = APEST_PROFILES[code];
+  return <div className={`${styles.scoreRow} ${rank ? styles.scoreRowLeading : ""}`}>
+    <div className={styles.scoreMeta}>
+      <span className={styles.scoreSwatch} style={{ backgroundColor: profile.color }} />
+      <div><strong>{profile.label}</strong>{rank ? <small>{rank}</small> : null}</div>
+      <b>{formatScore(score, unit)}</b>
+    </div>
+    <div className={styles.scoreTrack} aria-hidden="true"><span style={{ width: `${scoreWidth(score, unit)}%`, backgroundColor: profile.color }} /></div>
+  </div>;
+}
+
+function ScoreSignature({ scores, unit }: { scores: Array<{ code: ApestCode; score: number }>; unit: ApestScoreUnit }) {
+  return <aside className={styles.scoreSignature}>
+    <p>La signature de ton profil</p>
+    <div className={styles.verticalChart} aria-hidden="true">
+      {scores.map(({ code, score }) => <div key={code}>
+        <span style={{ height: `${scoreWidth(score, unit)}%`, backgroundColor: APEST_PROFILES[code].color }}><i>{score}</i></span>
+        <b>{code}</b>
+      </div>)}
+    </div>
+    <small>{unit === "raw" ? "Échelle originale sur 50 points" : "Données sources exprimées en pourcentage"}</small>
+  </aside>;
+}
+
+function ProfilePortrait({ code, rank, score, unit, secondary = false }: { code: ApestCode; rank: "dominante" | "secondaire"; score: number; unit: ApestScoreUnit; secondary?: boolean }) {
+  const profile = APEST_PROFILES[code];
+  const report = APEST_REPORT_PROFILES[code];
+  return <section className={`${styles.portrait} ${secondary ? styles.portraitSecondary : ""}`} style={{ "--profile": profile.color, "--profile-ink": profile.ink } as React.CSSProperties} aria-labelledby={`${rank}-heading`}>
+    <header className={styles.portraitHeader}>
+      <div>
+        <p className={styles.eyebrow}>Ma sensibilité {rank}</p>
+        <h2 id={`${rank}-heading`}>{profile.label}</h2>
+        <strong>{profile.subtitle} · {formatScore(score, unit)}</strong>
+      </div>
+      <Image src={profile.icon} alt="" width={84} height={84} />
+    </header>
+
+    <div className={styles.portraitIntroduction}>
+      <div>{report.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      <aside className={styles.keywords}>
+        <span>En dix mots</span>
+        <ol>{report.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}</ol>
+      </aside>
+    </div>
+
+    <div className={styles.recognitionStrip}>
+      <div><Compass size={22} /><span>Te reconnais-tu ?</span></div>
+      <ul>{profile.recognitionSigns.map((item) => <li key={item}>{item}</li>)}</ul>
+      <small>D’après Douglas Witherup, <i>Multipliers: Unlocking the Five Mindsets of Multiplication</i>, chapitre 6, p. 90-91. Adaptation pédagogique en français.</small>
+    </div>
+
+    <div className={styles.characteristics}>
+      <EditorialSubheading icon={<Lightbulb size={20} />} eyebrow="Caractéristiques principales" title="Ce qui colore naturellement ta manière de contribuer" />
+      <ul>{report.characteristics.map((item) => <li key={item}>{item}</li>)}</ul>
+    </div>
+
+    <div className={styles.strengthsGrid}>
+      <div>
+        <EditorialSubheading icon={<Sprout size={20} />} eyebrow="Forces" title="Ce que cette sensibilité peut apporter" />
+        <ol>{profile.strengths.map((item) => <li key={item}>{item}</li>)}</ol>
+      </div>
+      <blockquote>
+        <span>Contribution au corps</span>
+        <strong>{report.contribution.title}</strong>
+        <p>{report.contribution.description}</p>
+      </blockquote>
+    </div>
+
+    <div className={styles.functionsSection}>
+      <EditorialSubheading icon={<HeartHandshake size={20} />} eyebrow="Fonctions et responsabilités" title="Comment cette sensibilité peut servir" />
+      <div>{report.functions.map((item, index) => <article key={item.title}>
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+      </article>)}</div>
+    </div>
+
+    <div className={styles.blindSpots}>
+      <header><p>Faiblesses, angles morts et zones de fragilité</p><h3>Une force gagne en maturité lorsqu’elle accepte d’être relue.</h3></header>
+      <div>{report.blindSpots.map((item, index) => <article key={item.title}>
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <div><h4>{item.title}</h4><p>{item.description}</p></div>
+      </article>)}</div>
+    </div>
+  </section>;
+}
+
+function CombinationSection({ combination, dominant, secondary }: { combination: ApestCombination | null; dominant: ApestCode; secondary: ApestCode }) {
+  const dominantProfile = APEST_PROFILES[dominant];
+  const secondaryProfile = APEST_PROFILES[secondary];
+  return <section className={styles.combinationSection} aria-labelledby="combination-heading">
+    <SectionHeading eyebrow="La complémentarité de mes deux sensibilités" title={combination?.name ?? "Plusieurs sensibilités en équilibre"} id="combination-heading">
+      {combination?.headline ?? "Une égalité demande d’observer les situations dans lesquelles chaque sensibilité prend naturellement l’initiative."}
+    </SectionHeading>
+    <div className={styles.combinationIdentity}>
+      <ProfileToken code={dominant} label="dominante" />
+      <span>avec</span>
+      <ProfileToken code={secondary} label="secondaire" />
+    </div>
+    {combination ? <>
+      <div className={styles.combinationText}>{combination.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div className={styles.combinationColumns}>
+        <article><span>Ce que cette alliance rend possible</span><ul>{combination.contributions.map((item) => <li key={item}>{item}</li>)}</ul></article>
+        <article><span>Les tensions à surveiller</span><ul>{combination.tensions.map((item) => <li key={item}>{item}</li>)}</ul></article>
+      </div>
+    </> : <div className={styles.combinationText}><p>Les scores ex æquo sont conservés tels quels. Aucun ordre n’est inventé pour produire artificiellement l’une des vingt combinaisons.</p></div>}
+    <div className={styles.combinationSynthesis}>
+      <div style={{ backgroundColor: dominantProfile.color }}><Image src={dominantProfile.icon} alt="" width={46} height={46} /><span>{dominantProfile.shortLabel}</span></div>
+      <p>{combination?.summary ?? "Tes sensibilités principales sont appelées à coopérer avec les trois autres pour servir le corps dans sa diversité."}</p>
+      <div style={{ backgroundColor: secondaryProfile.color }}><Image src={secondaryProfile.icon} alt="" width={46} height={46} /><span>{secondaryProfile.shortLabel}</span></div>
+    </div>
+  </section>;
+}
+
+function GrowthSection({ dominant, secondary, combination }: { dominant: ApestCode; secondary: ApestCode; combination: ApestCombination | null }) {
+  const dominantProfile = APEST_PROFILES[dominant];
+  const secondaryProfile = APEST_PROFILES[secondary];
+  const practices = [...APEST_REPORT_PROFILES[dominant].growthPractices, ...APEST_REPORT_PROFILES[secondary].growthPractices].slice(0, 5);
+  const questions = combination?.growthQuestions ?? [dominantProfile.reflection, secondaryProfile.reflection];
+  return <section className={styles.growthSection} aria-labelledby="growth-heading">
+    <SectionHeading eyebrow="Grandir dans mon appel" title="Passer de la découverte à une pratique plus mûre" id="growth-heading">
+      Le but n’est pas de renforcer tes préférences, mais de laisser tes sensibilités devenir plus humbles, plus fécondes et plus complémentaires.
+    </SectionHeading>
+    <div className={styles.growthGrid}>
+      <div>
+        <h3>Des pratiques à expérimenter</h3>
+        <ol>{practices.map((practice, index) => <li key={practice}><span>{String(index + 1).padStart(2, "0")}</span>{practice}</li>)}</ol>
+      </div>
+      <div>
+        <h3>Des questions pour ta relecture</h3>
+        <ul>{questions.map((question) => <li key={question}>{question}</li>)}</ul>
+      </div>
+    </div>
+    <div className={styles.multiplicationNote}>
+      <BookOpenText size={22} />
+      <div><p>Multiplier ta sensibilité</p><strong>{dominantProfile.multiplication.question}</strong><span>{secondaryProfile.multiplication.description}</span></div>
+    </div>
+  </section>;
+}
+
+function ProfileToken({ code, label }: { code: ApestCode; label: string }) {
+  const profile = APEST_PROFILES[code];
+  return <div className={styles.profileToken}><span style={{ backgroundColor: profile.color }}><Image src={profile.icon} alt="" width={44} height={44} /></span><div><small>{label}</small><strong>{profile.shortLabel}</strong></div></div>;
+}
+
+function SectionHeading({ eyebrow, title, id, children }: { eyebrow: string; title: string; id: string; children?: React.ReactNode }) {
+  return <header className={styles.sectionHeading}>
+    <p>{eyebrow}</p>
+    <h2 id={id}>{title}</h2>
+    {children ? <span>{children}</span> : null}
+  </header>;
+}
+
+function EditorialSubheading({ icon, eyebrow, title }: { icon: React.ReactNode; eyebrow: string; title: string }) {
+  return <header className={styles.editorialSubheading}><span>{icon}{eyebrow}</span><h3>{title}</h3></header>;
+}
+
+function scoreWidth(score: number, unit: ApestScoreUnit) {
+  const maximum = unit === "percentage" ? 100 : 50;
+  return Math.max(0, Math.min(100, score / maximum * 100));
+}
+
+function formatScore(score: number, unit: ApestScoreUnit) {
+  return unit === "percentage" ? `${score} %` : `${score}/50`;
 }
