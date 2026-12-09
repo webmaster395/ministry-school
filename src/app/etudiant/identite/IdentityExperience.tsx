@@ -349,7 +349,7 @@ export default function IdentityExperience(props: Props) {
               onOpen={() => setHiddenTodoKeys((current) => new Set(current).add(item.key))}
             />
           ) : (
-            <ResultPost key={item.key} result={item.result} firstName={firstName} toolArtwork={props.toolArtwork} apestHref={props.userId === "preview-user" ? "/preview/sensibilites-ministerielles" : undefined} />
+            <ResultPost key={item.key} result={item.result} firstName={firstName} toolArtwork={props.toolArtwork} apestHref={props.userId === "preview-user" ? "/preview/sensibilites-ministerielles-v2" : undefined} />
           ))}</div>
         ) : (
           <div className={styles.empty}>
