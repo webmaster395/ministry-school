@@ -13,7 +13,6 @@ import {
 } from "@/lib/apest/config";
 import {
   APEST_REPORT_PROFILES,
-  APEST_REPORT_SOURCE_NOTE,
   getApestCombination,
   type ApestCombination,
 } from "@/lib/apest/report-content";
@@ -339,20 +338,20 @@ function JesusSection({ dominant, secondary }: { dominant: ApestCode; secondary:
 
 function ReportFooter({ backHref }: { backHref: string }) {
   return <footer className={styles.footer}>
-    <p className={styles.eyebrow}>Un outil de discernement, pas une étiquette</p>
-    <h2>Cinq sensibilités, un seul corps.</h2>
-    <div>
-      <p>Tes résultats éclairent certaines tendances ministérielles. Ils ne définissent ni ton identité, ni ta valeur, ni ta fonction dans l’Église.</p>
-      <p>Chaque sensibilité contribue à l’édification du corps du Christ et trouve sa richesse dans sa complémentarité avec les autres.</p>
+    <div className={styles.footerShell}>
+      <div className={styles.footerVerse}>
+        <p className={styles.eyebrow}>Éphésiens 4.11-13</p>
+        <h2>Cinq sensibilités, un seul corps.</h2>
+        <div className={styles.footerCopy}>
+          <p>Tes résultats éclairent certaines tendances ministérielles. Ils ne définissent ni ton identité, ni ta valeur, ni ta fonction dans l’Église.</p>
+          <p>Chaque sensibilité contribue à l’édification du corps du Christ et trouve sa richesse dans sa complémentarité avec les autres.</p>
+        </div>
+      </div>
+      <div className={styles.footerBottom}>
+        <Image src="/landing/ministry-icons-transparent.png" alt="" width={116} height={38} />
+        <Link href={backHref}>Retour à Qui je suis</Link>
+      </div>
     </div>
-    <cite>Éphésiens 4.11-13</cite>
-    <details>
-      <summary>Sources éditoriales</summary>
-      <p>{APEST_REPORT_SOURCE_NOTE.internal}</p>
-      <p>{APEST_REPORT_SOURCE_NOTE.douglas}</p>
-      <p>{APEST_REPORT_SOURCE_NOTE.fiveQ}</p>
-    </details>
-    <Link href={backHref}>Retour à Qui je suis</Link>
   </footer>;
 }
 

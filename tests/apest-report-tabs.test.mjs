@@ -61,3 +61,20 @@ test("les contenus existants restent répartis sans être supprimés", () => {
   assert.match(experience, /<GrowthSection dominant=\{dominantCode\}/);
   assert.match(experience, /<ReportFooter backHref=\{backHref\}/);
 });
+
+test("la conclusion reprend le bloc éditorial de la landing sans la liste des sources", () => {
+  assert.match(experience, /className=\{styles\.footerVerse\}/);
+  assert.match(experience, /Cinq sensibilités, un seul corps\./);
+  assert.match(experience, /Éphésiens 4\.11-13/);
+  assert.match(experience, /\/landing\/ministry-icons-transparent\.png/);
+  assert.doesNotMatch(experience, /Sources éditoriales/);
+  assert.doesNotMatch(experience, /APEST_REPORT_SOURCE_NOTE/);
+});
+
+test("les textes de lecture utilisent une échelle lisible inspirée de MAPP", () => {
+  assert.match(styles, /\.page\s*\{[\s\S]*?font-size:\s*17px/);
+  assert.match(styles, /\.sectionHeading\s*>\s*span\s*\{[^}]*font-size:\s*17px/);
+  assert.match(styles, /\.functionsSection article p\s*\{[^}]*font-size:\s*16px/);
+  assert.match(styles, /\.blindSpots article p\s*\{[^}]*font-size:\s*16px/);
+  assert.match(styles, /\.footerCopy p\s*\{[^}]*font-size:\s*17px/);
+});
