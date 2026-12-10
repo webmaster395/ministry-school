@@ -268,7 +268,7 @@ values(
   'resultats-apest', 'Résultats APEST',
   'Importez, associez et publiez les sensibilités ministérielles des étudiants.',
   'Identité', '/landing/ministry-icons-transparent.png',
-  '/etudiant/identite/sensibilites-ministerielles', 'published', 44, 'apest-results',
+  '/apps/resultats-apest', 'published', 44, 'apest-results',
   false, true, 'Résultats APEST',
   'Gestion sécurisée des résultats APEST importés depuis un fichier CSV ou Excel.',
   array['identité','ministère','apest']::text[],
