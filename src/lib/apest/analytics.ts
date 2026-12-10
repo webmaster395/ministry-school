@@ -3,7 +3,7 @@ import { APEST_CODES, type ApestCode, type ApestScoreUnit } from "./config.ts";
 
 export const APEST_PRIVACY_MINIMUM = 5;
 
-export type ApestAdminTab = "all" | "associated" | "unassociated" | "declared" | "ministry-tests" | "managers" | "collaborators" | "statistics";
+export type ApestAdminTab = "all" | "associated" | "unassociated" | "declared" | "managers" | "collaborators" | "statistics";
 
 export type ApestFilters = {
   query: string;
@@ -64,7 +64,6 @@ export function filterApestResults(
     if (tab === "associated" && !result.userId) return false;
     if (tab === "unassociated" && result.userId) return false;
     if (tab === "declared" && result.sourceType !== "student_declared") return false;
-    if (tab === "ministry-tests" && result.sourceType !== "ministry_school_test") return false;
     if ((tab === "managers" || tab === "collaborators") && (!account || !studentMatchesApestPopulation(account, filters, tab))) return false;
     if (tab !== "managers" && tab !== "collaborators" && account && !studentMatchesApestPopulation(account, filters, tab)) return false;
     if (!account && (filters.groupId || filters.accountStatus || filters.gender || filters.involvement || filters.ministryId || filters.serviceId)) return false;

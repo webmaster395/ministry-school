@@ -55,7 +55,6 @@ const tabs: Array<{ id: ApestAdminTab; label: string }> = [
   { id: "associated", label: "Résultats associés" },
   { id: "unassociated", label: "Résultats non associés" },
   { id: "declared", label: "Déclarés par les étudiants" },
-  { id: "ministry-tests", label: "Tests Ministry School" },
   { id: "managers", label: "Managers" },
   { id: "collaborators", label: "Collaborateurs" },
   { id: "statistics", label: "Statistiques" },
@@ -235,7 +234,6 @@ function tabCount(tab: ApestAdminTab, results: ApestAdminResult[], students: Ape
   if (tab === "associated") return results.filter((result) => result.userId).length;
   if (tab === "unassociated") return results.filter((result) => !result.userId).length;
   if (tab === "declared") return results.filter((result) => result.sourceType === "student_declared").length;
-  if (tab === "ministry-tests") return results.filter((result) => result.sourceType === "ministry_school_test").length;
   const studentById = new Map(students.map((student) => [student.id, student]));
   return results.filter((result) => result.userId && studentById.get(result.userId)?.involvement === (tab === "managers" ? "manager" : "collaborator")).length;
 }

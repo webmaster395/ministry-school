@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Clock3, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock3 } from "lucide-react";
 import { APEST_CODES, APEST_PROFILES, type ApestCode } from "@/lib/apest/config";
 import type { StudentApestJourneyState } from "@/lib/apest/student";
 
@@ -66,14 +66,15 @@ export default function ApestEntryExperience({ pendingDeclaration }: Props) {
         <button type="button" onClick={() => setMode("scores")} className="group min-h-[310px] bg-[#fffdf8] p-8 text-left transition hover:bg-white sm:p-10">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[#66716f]">Parcours 1</p>
           <h2 className="mt-8 font-title text-3xl leading-tight sm:text-4xl">Tu as déjà réalisé le test APEST ?</h2>
-          <p className="mt-4 max-w-md text-base leading-7 text-[#66716f]">Renseigne tes cinq résultats sur 50. Ils seront identifiés comme déclarés par toi et vérifiés par l’administration.</p>
+          <p className="mt-4 max-w-md text-base leading-7 text-[#66716f]">Renseigne tes cinq scores pour accéder à ta restitution personnalisée et découvrir tes sensibilités ministérielles.</p>
           <span className="mt-10 inline-flex items-center gap-2 text-sm font-bold">Renseigner mes résultats <ArrowRight size={17} className="transition group-hover:translate-x-1" /></span>
         </button>
-        <div className="relative min-h-[310px] bg-[#eeece5] p-8 sm:p-10" aria-disabled="true">
-          <div className="flex items-center justify-between gap-4"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#7b817f]">Parcours 2</p><LockKeyhole size={18} aria-hidden /></div>
-          <h2 className="mt-8 font-title text-3xl leading-tight text-[#6a7472] sm:text-4xl">Tu n’as pas encore réalisé le test ?</h2>
-          <p className="mt-4 max-w-md text-base leading-7 text-[#7b817f]">Le questionnaire de 50 questions est prêt. Il sera ouvert dès que la grille officielle de notation 5Q aura été validée.</p>
-          <button type="button" disabled className="mt-10 inline-flex min-h-11 items-center rounded-full border border-[#b8bbb5] px-5 text-sm font-bold text-[#7b817f]">Faire le test, bientôt disponible</button>
+        <div className="min-h-[310px] bg-[#fffdf8] p-8 sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-[#66716f]">Parcours 2</p>
+          <h2 className="mt-8 font-title text-3xl leading-tight sm:text-4xl">Tu n’as pas encore réalisé le test APEST ?</h2>
+          <p className="mt-4 max-w-md text-base leading-7 text-[#66716f]">Réalise le test directement sur la plateforme officielle de 5Q Central.</p>
+          <p className="mt-4 max-w-md text-sm leading-6 text-[#66716f]">L’achat du test est désormais à ta charge. Les tests financés par Ministry School dans le cadre de notre partenariat avec 5Q étaient exclusivement disponibles lors de la session du 5 décembre 2026. Cette offre n’est malheureusement plus disponible.</p>
+          <a href="https://www.5qcentral.com/" target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex min-h-11 items-center rounded-full bg-[#22302e] px-5 text-sm font-bold text-[#fffaf0] transition hover:bg-[#334441] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22302e]">Réaliser le test APEST</a>
         </div>
       </section> : <section className="mt-12 max-w-4xl sm:mt-16">
         <button type="button" onClick={() => setMode("choice")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><ArrowLeft size={17} /> Choisir un autre parcours</button>

@@ -21,12 +21,6 @@ export type StudentApestJourneyState = {
     submittedAt: string;
     verificationStatus: "pending" | "verified" | "rejected";
   };
-  attempt: null | {
-    id: string;
-    status: "in_progress" | "awaiting_scoring";
-    currentQuestionNumber: number;
-    answerCount: number;
-  };
 };
 
 export async function getStudentApestResult(): Promise<StudentApestResult | null> {
@@ -44,9 +38,9 @@ export async function getStudentApestJourneyState(): Promise<StudentApestJourney
   const { data, error } = await supabase.rpc("student_apest_journey_state");
   if (error) {
     if (error.code === "PGRST202" || error.code === "42883") {
-      return { hasPublishedResult: false, pendingDeclaration: null, attempt: null };
+      return { hasPublishedResult: false, pendingDeclaration: null };
     }
     throw new Error(`Chargement du parcours APEST impossible : ${error.message}`);
   }
-  return (data ?? { hasPublishedResult: false, pendingDeclaration: null, attempt: null }) as StudentApestJourneyState;
+  return (data ?? { hasPublishedResult: false, pendingDeclaration: null }) as StudentApestJourneyState;
 }
