@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChevronRight, FileText, Wrench } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronRight, FileText, Wrench } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import {
   getStudentProgramAssignments,
@@ -11,6 +11,7 @@ import { formatSessionDate, formatTimeRange } from "@/lib/format";
 import SessionTypeBadge from "@/components/SessionTypeBadge";
 import { getMinistry, INK, sessionColor } from "@/lib/ministry";
 import { getViewer } from "@/lib/data/viewer";
+import { GENERAL_REGISTRATION_URL, MEMBER_REGISTRATION_URL } from "@/lib/member-registration-url.mjs";
 
 export default async function StudentDashboardPage() {
   const viewer = await getViewer();
@@ -220,6 +221,33 @@ export default async function StudentDashboardPage() {
             {featuredTools.length > 0 && <DashboardLine href={`/etudiant/outils/${featuredTools[0].slug}/ouvrir`} icon={<Wrench size={17} />} title="Outils à découvrir" detail={featuredTools.length === 1 ? "Sélectionné pour toi" : "Ouvre la première sélection, puis retrouve les autres ici."} count={featuredTools.length} />}
             {materials.slice(0, 2).map((material) => <DashboardLine key={`${material.id}-${material.date}`} href={`/etudiant/services/${material.id}`} icon={<Wrench size={17} />} title="Matériel à prévoir" detail={`${material.title} · ${formatSessionDate(material.date)}`} />)}
             {!todo.length && !featuredResources.length && !featuredTools.length && !materials.length && <p className="py-4 text-sm text-muted">Tout est à jour.</p>}
+          </div>
+        </section>
+
+        <section className="rounded-lg border border-border bg-background p-4 sm:p-5">
+          <h2 className="font-title text-[19px] text-foreground">Tarifs et inscription</h2>
+          <p className="mt-1 text-sm leading-6 text-muted">
+            Accédez directement à la billetterie correspondant à votre situation.
+          </p>
+          <div className="mt-4 grid gap-2">
+            <a
+              href={MEMBER_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-on-accent transition hover:bg-[#1b2221]"
+            >
+              Tarif membre actif · 9 €/mois
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={GENERAL_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-xl border border-border px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-surface"
+            >
+              Tarif général · 90 €/mois
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </section>
       </div>
