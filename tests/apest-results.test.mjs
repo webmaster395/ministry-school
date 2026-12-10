@@ -121,6 +121,13 @@ test("l’import CSV conserve les cinq scores d’origine et produit une emprein
   assert.equal(parsed.rows[0].fingerprint.length, 64);
 });
 
+test("l’import CSV refuse un score vide au lieu de le convertir en zéro", () => {
+  const table = readApestWorkbook(Buffer.from("Name,Email,A,P,E,S,T\nCamille Test,camille@example.test,,28,10,7,37\n"), "resultats.csv");
+  const parsed = parseApestRows(table, suggestApestColumnMapping(table.headers));
+  assert.equal(parsed.rows.length, 0);
+  assert.deepEqual(parsed.errors, [{ row: 2, message: "SCORE_A_INVALIDE" }]);
+});
+
 test("l’import XLSX lit la première feuille sans convertir les scores en pourcentages", () => {
   const workbook = `<?xml version="1.0"?><workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Résultats" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const relationships = `<?xml version="1.0"?><Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>`;

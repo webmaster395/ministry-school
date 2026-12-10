@@ -170,6 +170,7 @@ function valueAt(row: unknown[], headers: string[], header: string | undefined) 
 
 function parseScore(value: unknown, code: ApestCode) {
   const normalized = typeof value === "string" ? value.trim().replace(",", ".").replace(/\s*%$/, "") : value;
+  if (normalized === "" || normalized == null) throw new Error(`SCORE_${code}_INVALIDE`);
   const score = Number(normalized);
   if (!Number.isFinite(score) || score < 0) throw new Error(`SCORE_${code}_INVALIDE`);
   return score;
