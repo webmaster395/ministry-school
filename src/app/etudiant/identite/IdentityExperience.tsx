@@ -166,6 +166,7 @@ function ResultPost({ result, firstName, toolArtwork, apestHref }: { result: Ide
         fill
         sizes="(max-width: 767px) 33vw, 320px"
       />
+      <span className={`${styles.openPost} ${styles.apestOpenPost}`}>Voir le résultat <ArrowRight size={15} /></span>
     </Link>;
   }
 

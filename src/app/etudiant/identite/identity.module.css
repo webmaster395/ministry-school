@@ -873,8 +873,42 @@
   background: #27302f;
 }
 
+.apestArtworkPost::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 56%, rgb(10 20 19 / 0.72) 100%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
 .apestArtwork {
+  z-index: 0;
   object-fit: contain;
+  transition: transform 420ms var(--ease-out-soft);
+}
+
+.apestOpenPost {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  margin-top: 0;
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.32);
+}
+
+.apestArtworkPost:hover::before,
+.apestArtworkPost:focus-visible::before {
+  opacity: 1;
+}
+
+.apestArtworkPost:hover .apestArtwork,
+.apestArtworkPost:focus-visible .apestArtwork {
+  transform: scale(1.035);
 }
 
 .apestPost {
