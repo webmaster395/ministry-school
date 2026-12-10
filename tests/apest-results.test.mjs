@@ -7,6 +7,7 @@ import { APEST_PRIVACY_MINIMUM, computeApestAnalytics, EMPTY_APEST_FILTERS, filt
 import { createApestCsv, createApestXlsx } from "../src/lib/apest/export.ts";
 import { matchApestParticipant, normalizeApestText } from "../src/lib/apest/matching.ts";
 import { parseApestRows, readApestWorkbook, suggestApestColumnMapping } from "../src/lib/apest/import.ts";
+import { parseManualApestInput } from "../src/lib/apest/manual.ts";
 import { APEST_COMBINATIONS, APEST_REPORT_PROFILES, getApestCombination, validateApestCombinationCoverage } from "../src/lib/apest/report-content.ts";
 
 const students = [
@@ -133,6 +134,31 @@ test("l’import XLSX lit la première feuille sans convertir les scores en pour
   const parsed = parseApestRows(table, suggestApestColumnMapping(table.headers));
   assert.equal(parsed.rows[0].scores.A, 29);
   assert.equal(parsed.rows[0].scoreUnit, "raw");
+});
+
+test("la saisie manuelle conserve les scores sur 50 et les ex æquo", () => {
+  const parsed = parseManualApestInput({
+    firstName: "Rose-Alice",
+    lastName: "Test",
+    email: "rose@example.test",
+    userId: "u1",
+    testDate: "2026-12-10",
+    scores: { A: 44, P: 28, E: 10, S: 7, T: 44 },
+  });
+  assert.deepEqual(parsed.scores, { A: 44, P: 28, E: 10, S: 7, T: 44 });
+  assert.deepEqual(parsed.ranking.dominant, ["A", "T"]);
+  assert.deepEqual(parsed.ranking.secondary, ["P"]);
+  assert.equal(parsed.fingerprint.length, 64);
+});
+
+test("la saisie manuelle refuse un score supérieur à 50", () => {
+  assert.throws(() => parseManualApestInput({
+    firstName: "Rose",
+    lastName: "Test",
+    email: "rose@example.test",
+    userId: "u1",
+    scores: { A: 51, P: 20, E: 20, S: 20, T: 20 },
+  }), /SCORE_A_INVALIDE/);
 });
 
 test("la lecture étudiante APEST est bornée à auth.uid et à la publication", () => {
