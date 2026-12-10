@@ -874,7 +874,7 @@
 }
 
 .apestArtwork {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .apestPost {

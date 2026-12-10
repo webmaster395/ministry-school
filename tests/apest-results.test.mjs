@@ -243,10 +243,27 @@ test("la publication groupée ne retient que les associations validées et la di
 
 test("Qui je suis n’affiche le post APEST que lorsqu’un résultat existe dans le flux privé", () => {
   const identity = readFileSync("src/app/etudiant/identite/IdentityExperience.tsx", "utf8");
+  const identityStyles = readFileSync("src/app/etudiant/identite/identity.module.css", "utf8");
   const identityPage = readFileSync("src/app/etudiant/identite/page.tsx", "utf8");
   assert.match(identity, /if \(result\.kind === "apest"\)/);
   assert.match(identity, /sensibilites-ministerielles/);
   assert.doesNotMatch(identity, /Aucun résultat APEST/);
+  const officialPostArtwork = [
+    "apest-post-apostolique.png",
+    "apest-post-prophetique.png",
+    "apest-post-evangeliste.png",
+    "apest-post-pastorale.png",
+    "apest-post-doctorale.png",
+  ];
+  for (const fileName of officialPostArtwork) {
+    assert.match(identity, new RegExp(`/ministeres/${fileName.replace(".", "\\.")}`));
+    const image = readFileSync(`public/ministeres/${fileName}`);
+    assert.equal(image.readUInt32BE(16), 1254);
+    assert.equal(image.readUInt32BE(20), 1254);
+  }
+  assert.match(identity, /src=\{apestPostArtwork\[dominant\[0\]\]\}/);
+  assert.doesNotMatch(identity, /styles\.apestCopy|styles\.apestIcon|styles\.apestArrow/);
+  assert.match(identityStyles, /\.apestArtwork\s*\{[\s\S]*?object-fit:\s*contain/);
   const heroesOrder = identityPage.indexOf('result.kind === "heroes-motors"');
   const apestOrder = identityPage.indexOf('result.kind === "apest"', heroesOrder);
   const mappOrder = identityPage.indexOf('result.kind === "mapp"', apestOrder);

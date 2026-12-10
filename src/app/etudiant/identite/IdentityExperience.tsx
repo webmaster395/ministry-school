@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import AvatarEditor from "@/components/AvatarEditor";
 import type { IdentityResult } from "@/lib/identity/dashboard";
 import { visibleMappProfileName } from "@/lib/mapp/visible-profile";
-import { APEST_PROFILES, formatApestCodes, parseApestScores, rankApestScores, type ApestCode } from "@/lib/apest/config";
+import { APEST_PROFILES, parseApestScores, rankApestScores, type ApestCode } from "@/lib/apest/config";
 import styles from "./identity.module.css";
 
 export type IdentityStoryItem = {
@@ -61,6 +61,14 @@ const mappImages: Record<string, string> = {
   communiquant: "/apps/profil-mapp/images/profile-cards/pierre-hero-hd-v2.webp",
   facilitateur: "/apps/profil-mapp/images/profile-cards/abraham-hero-hd-v2.webp",
   analyste: "/apps/profil-mapp/images/profile-cards/moise-hero-hd-v2.webp",
+};
+
+const apestPostArtwork: Record<ApestCode, string> = {
+  A: "/ministeres/apest-post-apostolique.png",
+  P: "/ministeres/apest-post-prophetique.png",
+  E: "/ministeres/apest-post-evangeliste.png",
+  S: "/ministeres/apest-post-pastorale.png",
+  T: "/ministeres/apest-post-doctorale.png",
 };
 
 const resultArtwork = {
@@ -145,39 +153,18 @@ function ResultPost({ result, firstName, toolArtwork, apestHref }: { result: Ide
     const ranking = scores ? rankApestScores(scores) : { dominant: (result.primaryCodes ?? [result.primaryCode].filter(Boolean)) as ApestCode[], secondary: (result.secondaryCodes ?? [result.secondaryCode].filter(Boolean)) as ApestCode[] };
     const dominant = ranking.dominant.length ? ranking.dominant : ["A" as const];
     const lead = APEST_PROFILES[dominant[0]];
-    if (dominant.length === 1) {
-      return <Link
-        className={`${styles.post} ${styles.apestArtworkPost}`}
-        href={apestHref ?? "/etudiant/identite/sensibilites-ministerielles"}
-        aria-label={`Ouvrir mes sensibilités ministérielles : ${lead.label}`}
-      >
-        <Image
-          className={styles.apestArtwork}
-          src={lead.artwork}
-          alt=""
-          fill
-          sizes="(max-width: 767px) 33vw, 320px"
-        />
-      </Link>;
-    }
-    const centralTitle = dominant.length === 1 ? <>Ma sensibilité<br />{lead.shortLabel}</> : <>Mes sensibilités<br />{formatApestCodes(dominant)}</>;
-    const secondaryLabel = ranking.secondary.length
-      ? `${ranking.secondary.length > 1 ? "Sensibilités secondaires" : "Sensibilité secondaire"} : ${formatApestCodes(ranking.secondary)}`
-      : "";
-    const secondary = dominant.length > 1 ? `Ex æquo${secondaryLabel ? `. ${secondaryLabel}` : ""}` : secondaryLabel;
     return <Link
-      className={`${styles.post} ${styles.apestPost} ${dominant.length > 1 ? styles.apestTie : ""}`}
+      className={`${styles.post} ${styles.apestArtworkPost}`}
       href={apestHref ?? "/etudiant/identite/sensibilites-ministerielles"}
-      aria-label="Ouvrir mes sensibilités ministérielles"
-      style={{ "--apest-bg": lead.color, "--apest-ink": lead.ink } as React.CSSProperties}
+      aria-label={`Ouvrir mes sensibilités ministérielles : ${lead.label}`}
     >
-      <Image className={styles.apestIcon} src={lead.icon} alt="" width={192} height={192} />
-      <span className={styles.apestCopy}>
-        <span className={styles.apestKicker}>Ministère</span>
-        <strong>{centralTitle}</strong>
-        <small>{secondary}</small>
-      </span>
-      <span className={styles.apestArrow} aria-hidden="true"><ArrowRight /></span>
+      <Image
+        className={styles.apestArtwork}
+        src={apestPostArtwork[dominant[0]]}
+        alt=""
+        fill
+        sizes="(max-width: 767px) 33vw, 320px"
+      />
     </Link>;
   }
 
