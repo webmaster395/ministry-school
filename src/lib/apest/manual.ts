@@ -8,6 +8,7 @@ export type ManualApestInput = {
   email?: unknown;
   userId?: unknown;
   testDate?: unknown;
+  scoreUnit?: unknown;
   scores?: Partial<Record<(typeof APEST_CODES)[number], unknown>>;
 };
 
@@ -18,6 +19,7 @@ export type ValidManualApestInput = {
   email: string;
   userId: string;
   testDate: string | null;
+  scoreUnit: "raw" | "percentage";
   scores: ApestScores;
   ranking: ReturnType<typeof rankApestScores>;
   fingerprint: string;
@@ -33,11 +35,13 @@ export function parseManualApestInput(input: ManualApestInput): ValidManualApest
   const rawName = `${firstName} ${lastName}`.trim();
   const email = normalizeApestEmail(cleanText(input.email));
   const userId = cleanText(input.userId);
+  const scoreUnit = input.scoreUnit === "percentage" ? "percentage" : "raw";
+  const maximum = scoreUnit === "percentage" ? 100 : 50;
   if (!firstName || !lastName || !email.includes("@")) throw new Error("IDENTITE_INCOMPLETE");
 
   const scores = Object.fromEntries(APEST_CODES.map((code) => {
     const value = Number(input.scores?.[code]);
-    if (!Number.isFinite(value) || value < 0 || value > 50) throw new Error(`SCORE_${code}_INVALIDE`);
+    if (!Number.isFinite(value) || value < 0 || value > maximum) throw new Error(`SCORE_${code}_INVALIDE_${maximum}`);
     return [code, value];
   })) as ApestScores;
 
@@ -50,5 +54,5 @@ export function parseManualApestInput(input: ManualApestInput): ValidManualApest
     normalizeApestText(rawName), email, testDate ?? "", ...APEST_CODES.map((code) => String(scores[code])),
   ].join("|")).digest("hex");
 
-  return { firstName, lastName, rawName, email, userId, testDate, scores, ranking, fingerprint };
+  return { firstName, lastName, rawName, email, userId, testDate, scoreUnit, scores, ranking, fingerprint };
 }

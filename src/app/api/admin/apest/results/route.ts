@@ -15,7 +15,7 @@ function manualInputError(error: unknown) {
   const message = error instanceof Error ? error.message : "SAISIE_INVALIDE";
   if (message === "IDENTITE_INCOMPLETE") return responseError("Renseignez le prénom, le nom, l’adresse e-mail et le compte étudiant.");
   if (message === "DATE_INVALIDE") return responseError("La date du test est invalide.");
-  if (message.startsWith("SCORE_")) return responseError(`Le score ${message.split("_")[1]} doit être compris entre 0 et 50.`);
+  if (message.startsWith("SCORE_")) return responseError(`Le score ${message.split("_")[1]} doit être compris entre 0 et ${message.split("_")[3] ?? "50"}.`);
   return responseError("La saisie manuelle est invalide.");
 }
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
   let input;
   try {
-    input = parseManualApestInput(body);
+    input = parseManualApestInput({ ...body, scoreUnit: "raw" });
   } catch (error) {
     return manualInputError(error);
   }
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     score_e: input.scores.E,
     score_s: input.scores.S,
     score_t: input.scores.T,
-    score_unit: "raw",
+    score_unit: input.scoreUnit,
     test_date: input.testDate,
     dominant_codes: input.ranking.dominant,
     secondary_codes: input.ranking.secondary,
@@ -120,13 +120,13 @@ export async function PATCH(request: Request) {
   }
 
   if (!body.resultId) return responseError("Résultat manquant.");
-  const { data: current, error: currentError } = await service.from("apest_results").select("id,user_id,match_status,publication_status,raw_name,participant_first_name,participant_last_name,participant_email,score_a,score_p,score_e,score_s,score_t,test_date").eq("id", body.resultId).maybeSingle();
+  const { data: current, error: currentError } = await service.from("apest_results").select("id,user_id,match_status,publication_status,raw_name,participant_first_name,participant_last_name,participant_email,score_a,score_p,score_e,score_s,score_t,score_unit,test_date").eq("id", body.resultId).maybeSingle();
   if (currentError || !current) return responseError("Résultat introuvable.", 404);
 
   if (body.action === "update") {
     let input;
     try {
-      input = parseManualApestInput({ ...body, userId: current.user_id ?? "" });
+      input = parseManualApestInput({ ...body, userId: current.user_id ?? "", scoreUnit: current.score_unit });
     } catch (error) {
       return manualInputError(error);
     }
@@ -141,7 +141,7 @@ export async function PATCH(request: Request) {
       score_e: input.scores.E,
       score_s: input.scores.S,
       score_t: input.scores.T,
-      score_unit: "raw",
+      score_unit: input.scoreUnit,
       test_date: input.testDate,
       dominant_codes: input.ranking.dominant,
       secondary_codes: input.ranking.secondary,

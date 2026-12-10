@@ -158,7 +158,20 @@ test("la saisie manuelle refuse un score supérieur à 50", () => {
     email: "rose@example.test",
     userId: "u1",
     scores: { A: 51, P: 20, E: 20, S: 20, T: 20 },
-  }), /SCORE_A_INVALIDE/);
+  }), /SCORE_A_INVALIDE_50/);
+});
+
+test("la correction d’une ancienne source en pourcentage conserve son unité", () => {
+  const parsed = parseManualApestInput({
+    firstName: "Camille",
+    lastName: "Test",
+    email: "camille@example.test",
+    userId: "u2",
+    scoreUnit: "percentage",
+    scores: { A: 74, P: 52, E: 89, S: 65, T: 43 },
+  });
+  assert.equal(parsed.scoreUnit, "percentage");
+  assert.equal(parsed.scores.E, 89);
 });
 
 test("la lecture étudiante APEST est bornée à auth.uid et à la publication", () => {
