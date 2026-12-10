@@ -13,6 +13,8 @@ export type ApestAdminStudent = {
   id: string;
   fullName: string;
   email: string;
+  role: "student" | "admin";
+  isSuperAdmin: boolean;
   gender: "homme" | "femme" | null;
   accountStatus: ApestAccountStatus;
   involvement: ApestInvolvement;
@@ -29,7 +31,7 @@ export type ApestAdminStudent = {
 type StudentAccountOptions = { activeOnly?: boolean };
 
 export async function getApestStudentAccounts(service: SupabaseClient, options: StudentAccountOptions = {}): Promise<ApestAdminStudent[]> {
-  let profileQuery = service.from("profiles").select("id,full_name,role,gender,email_confirmed,deactivated,is_test_account,notification_prefs,ministry_id,service_id,ministry_lead_of,is_service_lead").eq("role", "student").eq("is_test_account", false).order("full_name");
+  let profileQuery = service.from("profiles").select("id,full_name,role,is_super_admin,gender,email_confirmed,deactivated,is_test_account,notification_prefs,ministry_id,service_id,ministry_lead_of,is_service_lead").in("role", ["student", "admin"]).eq("is_test_account", false).order("full_name");
   if (options.activeOnly) profileQuery = profileQuery.eq("deactivated", false);
   const [profilesResponse, ministriesResponse, servicesResponse, groupsResponse, membershipsResponse] = await Promise.all([
     profileQuery,
@@ -72,6 +74,8 @@ export async function getApestStudentAccounts(service: SupabaseClient, options: 
       id: profile.id,
       fullName: profile.full_name ?? "",
       email: emailById.get(profile.id) ?? "",
+      role: profile.role === "admin" ? "admin" : "student",
+      isSuperAdmin: Boolean(profile.is_super_admin),
       gender: profile.gender === "homme" || profile.gender === "femme" ? profile.gender : null,
       accountStatus: profile.deactivated ? "deactivated" : profile.email_confirmed ? "active" : "pending",
       involvement,

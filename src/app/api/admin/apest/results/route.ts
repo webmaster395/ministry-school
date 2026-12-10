@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     service.from("profiles").select("id,role,deactivated,is_test_account").eq("id", input.userId).maybeSingle(),
     service.from("apest_results").select("id").eq("source_fingerprint", input.fingerprint).maybeSingle(),
   ]);
-  if (!student || student.role !== "student" || student.deactivated || student.is_test_account) return responseError("Ce compte étudiant n’est pas disponible.");
+  if (!student || !["student", "admin"].includes(student.role) || student.deactivated || student.is_test_account) return responseError("Ce compte Ministry School n’est pas disponible.");
   if (duplicate) return responseError("Ce résultat existe déjà. Ouvrez-le pour le modifier.", 409);
 
   const now = new Date().toISOString();
@@ -167,7 +167,7 @@ export async function PATCH(request: Request) {
   if (body.action === "associate") {
     if (!body.userId) return responseError("Compte étudiant manquant.");
     const { data: student } = await service.from("profiles").select("id,role,deactivated,is_test_account").eq("id", body.userId).maybeSingle();
-    if (!student || student.role !== "student" || student.deactivated || student.is_test_account) return responseError("Ce compte étudiant n’est pas disponible.");
+    if (!student || !["student", "admin"].includes(student.role) || student.deactivated || student.is_test_account) return responseError("Ce compte Ministry School n’est pas disponible.");
     const now = new Date().toISOString();
     const { error } = await service.from("apest_results").update({ user_id: student.id, match_status: "validated", match_reason: "Association validée manuellement", matched_at: now, matched_by: viewer.id, publication_status: "draft", published_at: null, published_by: null }).eq("id", current.id);
     if (error) return responseError("Association impossible.", 500);

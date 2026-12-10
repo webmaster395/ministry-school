@@ -23,6 +23,8 @@ const students: ApestAdminStudent[] = names.map((fullName, index) => ({
   id: `preview-student-${index + 1}`,
   fullName,
   email: `${fullName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, ".")}@example.test`,
+  role: index === 11 ? "admin" : "student",
+  isSuperAdmin: index === 11,
   gender: index % 3 === 0 ? null : index % 2 === 0 ? "homme" : "femme",
   accountStatus: index === 11 ? "pending" : "active",
   involvement: index < 5 ? "manager" : index < 9 ? "collaborator" : "equipier",

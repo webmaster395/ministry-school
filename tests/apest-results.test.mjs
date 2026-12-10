@@ -198,6 +198,21 @@ test("l’administration vérifie le rôle côté serveur sur les imports et mut
   }
 });
 
+test("le rapprochement APEST inclut les comptes étudiants et administrateurs actifs", () => {
+  const adminSource = readFileSync("src/lib/apest/admin.ts", "utf8");
+  const resultsRoute = readFileSync("src/app/api/admin/apest/results/route.ts", "utf8");
+  assert.match(adminSource, /\.in\("role", \["student", "admin"\]\)/);
+  assert.doesNotMatch(adminSource, /\.eq\("role", "student"\)/);
+  assert.match(resultsRoute, /\["student", "admin"\]\.includes\(student\.role\)/);
+});
+
+test("les résultats non associés affichent séparément prénom, nom et e-mail", () => {
+  const source = readFileSync("src/components/apps-studio/ApestResultsManager.tsx", "utf8");
+  assert.match(source, />Prénom<\/th>/);
+  assert.match(source, />Nom<\/th>/);
+  assert.match(source, />E-mail du test<\/th>/);
+});
+
 test("la publication groupée ne retient que les associations validées et la dissociation dépublie", () => {
   const source = readFileSync("src/app/api/admin/apest/results/route.ts", "utf8");
   assert.match(source, /in\("match_status", \["automatic", "validated"\]\)/);
