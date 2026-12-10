@@ -12,7 +12,7 @@ export type ApestProfile = {
   color: string;
   ink: string;
   icon: string;
-  artwork: string;
+  resultArtwork: string;
   description: string;
   recognitionSigns: string[];
   strengths: string[];
@@ -55,7 +55,7 @@ export const APEST_PROFILES: Record<ApestCode, ApestProfile> = {
     color: "#c9dc6a",
     ink: "#27302f",
     icon: "/pictos/apotre.png",
-    artwork: "/ministeres/apotre-v2.jpg",
+    resultArtwork: "/ministeres/apest-result-apostolique.png",
     description: "Tu pourrais te reconnaître dans une personne créative qui aime imaginer ce qui n’existe pas encore. Tu apprécies probablement de lancer de nouvelles initiatives, de construire et d’entreprendre. Tu es souvent davantage stimulé par ce qui pourrait être que par ce qui existe déjà.",
     recognitionSigns: [
       "Tu es souvent la personne qui apporte de nouvelles idées.",
@@ -94,7 +94,7 @@ export const APEST_PROFILES: Record<ApestCode, ApestProfile> = {
     color: "#59c9ca",
     ink: "#27302f",
     icon: "/pictos/prophete.png",
-    artwork: "/ministeres/prophete-v2.jpg",
+    resultArtwork: "/ministeres/apest-result-prophetique.png",
     description: "Tu pourrais te reconnaître dans une personne attentive à ce que Dieu communique et sensible à ce qui ne fonctionne pas dans l’Église ou dans le monde. Tu perçois parfois des choses que les autres ne remarquent pas et ressens le besoin de voir les situations évoluer.",
     recognitionSigns: [
       "Tu es particulièrement sensible à ce qui se passe sur le plan spirituel et culturel.",
@@ -133,7 +133,7 @@ export const APEST_PROFILES: Record<ApestCode, ApestProfile> = {
     color: "#ee9a9c",
     ink: "#27302f",
     icon: "/pictos/evangeliste.png",
-    artwork: "/ministeres/evangeliste-v2.jpg",
+    resultArtwork: "/ministeres/apest-result-evangeliste.png",
     description: "Tu pourrais te reconnaître dans une personne qui aime rencontrer de nouvelles personnes, créer du lien et partager ce qui l’anime. Tu as probablement une facilité à rassembler, à communiquer tes convictions et à inviter les autres à découvrir Jésus.",
     recognitionSigns: [
       "Tu aimes raconter de belles histoires.",
@@ -171,7 +171,7 @@ export const APEST_PROFILES: Record<ApestCode, ApestProfile> = {
     color: "#f19f00",
     ink: "#27302f",
     icon: "/pictos/pasteur.png",
-    artwork: "/ministeres/pasteur-v2.jpg",
+    resultArtwork: "/ministeres/apest-result-pastorale.png",
     description: "Tu pourrais te reconnaître dans une personne attentive aux besoins des autres, sensible à l’hospitalité et au bien-être de ceux qui t’entourent. Tu remarques probablement les personnes qui ont besoin d’être écoutées, accueillies ou accompagnées.",
     recognitionSigns: [
       "Tu joues souvent le rôle du parent dans ton groupe d’amis.",
@@ -210,7 +210,7 @@ export const APEST_PROFILES: Record<ApestCode, ApestProfile> = {
     color: "#e34d1b",
     ink: "#fffdf9",
     icon: "/pictos/docteur.png",
-    artwork: "/ministeres/docteur-v2.jpg",
+    resultArtwork: "/ministeres/apest-result-doctorale.png",
     description: "Tu pourrais te reconnaître dans une personne qui aime apprendre, approfondir ses connaissances et transmettre ce qu’elle découvre. Tu apprécies probablement de rendre accessibles des sujets complexes et de voir les autres comprendre ce qu’ils ne comprenaient pas auparavant.",
     recognitionSigns: [
       "Tu as plus de livres que de temps pour les lire.",

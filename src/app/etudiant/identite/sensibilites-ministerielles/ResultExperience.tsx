@@ -150,7 +150,7 @@ function LeadingProfileCard({ code, label, score, unit, secondary = false }: { c
   const profile = APEST_PROFILES[code];
   return <article className={`${styles.leadingCard} ${secondary ? styles.leadingCardSecondary : ""}`} style={{ "--profile": profile.color, "--ink": profile.ink } as React.CSSProperties}>
     <div className={styles.leadingArtwork}>
-      <Image src={profile.artwork} alt={profile.label} fill priority sizes="(max-width: 720px) 40vw, 220px" />
+      <Image src={profile.resultArtwork} alt={profile.label} fill priority sizes="(max-width: 720px) 40vw, 220px" />
     </div>
     <div className={styles.leadingCopy}>
       <span>{label}</span>
