@@ -14,6 +14,13 @@ import {
   getApestCombination,
   type ApestCombination,
 } from "@/lib/apest/report-content";
+import {
+  FIVEQ_PROFILE_TRANSLATIONS,
+  FIVEQ_SOURCE_LABEL,
+  getFiveQCombinationTranslation,
+  getFiveQOriginalCombination,
+  getFiveQOriginalProfile,
+} from "@/lib/apest/fiveq-content";
 import type { StudentApestResult } from "@/lib/apest/student";
 import styles from "./result.module.css";
 
@@ -239,6 +246,9 @@ function ProfilePortrait({ code, rank, score, unit, secondary = false }: { code:
         <div><h4>{item.title}</h4><p>{item.description}</p></div>
       </article>)}</div>
     </div>
+
+    <FiveQProfileSection code={code} />
+    <ImbalanceSection code={code} />
   </section>;
 }
 
@@ -260,6 +270,7 @@ function CombinationSection({ combination, dominant, secondary }: { combination:
         <article><span>Ce que cette alliance rend possible</span><ul>{combination.contributions.map((item) => <li key={item}>{item}</li>)}</ul></article>
         <article><span>Les tensions à surveiller</span><ul>{combination.tensions.map((item) => <li key={item}>{item}</li>)}</ul></article>
       </div>
+      <FiveQCombinationSection dominant={dominant} secondary={secondary} />
     </> : <div className={styles.combinationText}><p>Les scores ex æquo sont conservés tels quels. Aucun ordre n’est inventé pour produire artificiellement l’une des vingt combinaisons.</p></div>}
     <div className={styles.combinationSynthesis}>
       <div style={{ backgroundColor: dominantProfile.color }}><Image src={dominantProfile.icon} alt="" width={46} height={46} /><span>{dominantProfile.shortLabel}</span></div>
@@ -267,6 +278,99 @@ function CombinationSection({ combination, dominant, secondary }: { combination:
       <div style={{ backgroundColor: secondaryProfile.color }}><Image src={secondaryProfile.icon} alt="" width={46} height={46} /><span>{secondaryProfile.shortLabel}</span></div>
     </div>
   </section>;
+}
+
+function FiveQProfileSection({ code }: { code: ApestCode }) {
+  const translation = FIVEQ_PROFILE_TRANSLATIONS[code];
+  const original = getFiveQOriginalProfile(code);
+  return <section className={styles.fiveQProfile} aria-labelledby={`fiveq-${code}`}>
+    <header>
+      <p>Rapport approfondi</p>
+      <h3 id={`fiveq-${code}`}>L’éclairage de 5Q Central</h3>
+      <span>Traduction française autorisée. Les contenus propres à Ministry School restent présentés séparément dans les sections précédentes.</span>
+    </header>
+    <blockquote>{translation.snapshot}</blockquote>
+    <div className={styles.fiveQOverview}>{translation.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+    <div className={styles.fiveQApplications}>
+      <article>
+        <span>{translation.impact.label}</span>
+        <h4>{translation.impact.heading}</h4>
+        <ul>{translation.impact.points.map((point) => <li key={point}>{point}</li>)}</ul>
+        <p>{translation.impact.conclusion}</p>
+      </article>
+      <aside>
+        <span>Fonctions mises en avant par 5Q</span>
+        <ol>{translation.functions.map((item) => <li key={item.title}><strong>{item.title}</strong><p>{item.description}</p></li>)}</ol>
+      </aside>
+    </div>
+    <details className={styles.originalText}>
+      <summary>Consulter le texte anglais original</summary>
+      <p>{original.snapshot.description}</p>
+      {original.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    </details>
+    <SourceCredit />
+  </section>;
+}
+
+function ImbalanceSection({ code }: { code: ApestCode }) {
+  const report = APEST_REPORT_PROFILES[code];
+  const fiveQ = FIVEQ_PROFILE_TRANSLATIONS[code];
+  const original = getFiveQOriginalProfile(code);
+  return <section className={styles.imbalanceSection} aria-labelledby={`imbalance-${code}`}>
+    <header className={styles.imbalanceHeader}>
+      <p>Les risques de déséquilibre</p>
+      <h3 id={`imbalance-${code}`}>{report.imbalance.title}</h3>
+      <span>Un risque n’est ni un diagnostic ni une fatalité. Il aide à discerner comment une force peut perdre sa juste mesure lorsqu’elle s’isole des autres sensibilités.</span>
+    </header>
+    <div className={styles.imbalanceColumns}>
+      <article>
+        <span>Pour toi</span>
+        <p>{report.imbalance.individual.description}</p>
+        <ul>{fiveQ.blindSpots.points.map((point) => <li key={point}>{point}</li>)}</ul>
+        <small>Repères 5Q Central, traduction française.</small>
+      </article>
+      <article>
+        <span>Pour une communauté</span>
+        <p>{report.imbalance.community.description}</p>
+        <ul>{report.imbalance.community.consequences.map((consequence) => <li key={consequence}>{consequence}</li>)}</ul>
+        <small>Analyse éditoriale Ministry School.</small>
+      </article>
+    </div>
+    <div className={styles.rebalancing}>
+      <header><span>Retrouver la complémentarité</span><h4>Aucune sensibilité n’est appelée à porter seule la vie de l’Église.</h4></header>
+      <div>{report.imbalance.rebalancing.map((item) => {
+        const profile = APEST_PROFILES[item.code];
+        return <article key={item.code}><span style={{ backgroundColor: profile.color }}><Image src={profile.icon} alt="" width={34} height={34} /></span><div><strong>{profile.label}</strong><p>{item.contribution}</p></div></article>;
+      })}</div>
+    </div>
+    <details className={styles.originalText}>
+      <summary>Consulter les repères anglais originaux de 5Q</summary>
+      <p>{original.blindSpots.info}</p>
+      <ul>{original.blindSpots.points.map((point) => <li key={point}>{point}</li>)}</ul>
+    </details>
+  </section>;
+}
+
+function FiveQCombinationSection({ dominant, secondary }: { dominant: ApestCode; secondary: ApestCode }) {
+  const translation = getFiveQCombinationTranslation(dominant, secondary);
+  const original = getFiveQOriginalCombination(dominant, secondary);
+  if (!translation || !original) return null;
+  return <section className={styles.fiveQCombination} aria-labelledby="fiveq-combination-heading">
+    <header><p>Lecture complémentaire</p><h3 id="fiveq-combination-heading">{translation.title}</h3></header>
+    <blockquote>{translation.snapshot}</blockquote>
+    <div>{translation.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+    <details className={styles.originalText}>
+      <summary>Consulter le texte anglais original</summary>
+      <p>{original.snapshot.description}</p>
+      <h4>{original.detailed.shortTitle}</h4>
+      {original.detailed.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    </details>
+    <SourceCredit />
+  </section>;
+}
+
+function SourceCredit() {
+  return <small className={styles.sourceCredit}>Source : {FIVEQ_SOURCE_LABEL}. Traduction française publiée avec autorisation.</small>;
 }
 
 function GrowthSection({ dominant, secondary, combination }: { dominant: ApestCode; secondary: ApestCode; combination: ApestCombination | null }) {

@@ -7,6 +7,12 @@ export type ApestReportProfile = {
   contribution: { title: string; description: string };
   functions: Array<{ title: string; description: string }>;
   blindSpots: Array<{ title: string; description: string }>;
+  imbalance: {
+    title: string;
+    individual: { description: string; signs: string[] };
+    community: { description: string; consequences: string[] };
+    rebalancing: Array<{ code: ApestCode; contribution: string }>;
+  };
   growthPractices: string[];
 };
 
@@ -46,6 +52,23 @@ export const APEST_REPORT_PROFILES: Record<ApestCode, ApestReportProfile> = {
       { title: "Les personnes ne sont pas des ressources", description: "Une mission saine ne mobilise pas seulement des compétences. Elle respecte les rythmes, les limites et la dignité de chacun." },
       { title: "L’audace a besoin de relecture", description: "Ton intuition gagne en justesse lorsqu’elle accepte la contradiction, la prière commune et l’évaluation des fruits." },
     ],
+    imbalance: {
+      title: "Quand l’élan devient pression",
+      individual: {
+        description: "Ta capacité à ouvrir des chemins peut se déséquilibrer lorsque l’urgence prend toute la place. Tu risques alors de confondre mouvement et fécondité, ou d’attendre des autres qu’ils avancent au rythme de ta vision.",
+        signs: ["Tu lances plus vite que tu n’accompagnes.", "Tu supportes difficilement les rythmes plus lents.", "Tu regardes d’abord ce qu’une personne peut apporter au projet."],
+      },
+      community: {
+        description: "Une communauté dominée par ce seul réflexe peut vivre dans une succession de projets, sans temps suffisant pour s’enraciner, relire ses pratiques ou prendre soin de ceux qui portent la mission.",
+        consequences: ["Fatigue liée aux changements permanents", "Instabilité des priorités et des équipes", "Dépendance à la vision d’une seule personne"],
+      },
+      rebalancing: [
+        { code: "P", contribution: "La sensibilité prophétique éprouve les motivations et garde la vision fidèle à l’essentiel." },
+        { code: "E", contribution: "La sensibilité évangéliste rend la vision accessible et maintient l’ouverture aux personnes nouvelles." },
+        { code: "S", contribution: "La sensibilité pastorale protège les rythmes, les relations et la dignité des personnes." },
+        { code: "T", contribution: "La sensibilité doctorale clarifie les fondements et transforme l’expérience en apprentissage transmissible." },
+      ],
+    },
     growthPractices: ["Choisir moins de projets et mieux les accompagner", "Demander un retour avant de fixer une direction", "Construire une relève dès le début d’une initiative"],
   },
   P: {
@@ -71,6 +94,23 @@ export const APEST_REPORT_PROFILES: Record<ApestCode, ApestReportProfile> = {
       { title: "La lucidité peut devenir découragement", description: "Voir ce qui ne va pas ne doit pas faire oublier ce que Dieu transforme déjà, parfois lentement." },
       { title: "La distance peut devenir isolement", description: "Se retirer de toute relation imparfaite prive ta voix du contexte d’amour qui lui donne sa fécondité." },
     ],
+    imbalance: {
+      title: "Quand la conviction devient rupture",
+      individual: {
+        description: "Ta lucidité peut se déséquilibrer lorsqu’elle n’est plus accompagnée de patience et d’écoute. Une conviction juste peut alors devenir un verdict, et le désir de fidélité une raison de prendre distance avec toute personne imparfaite.",
+        signs: ["Tu interprètes facilement le désaccord comme un manque de fidélité.", "Tu nommes le problème avant d’avoir écouté l’histoire.", "Tu te sens seul à percevoir la gravité d’une situation."],
+      },
+      community: {
+        description: "Si cette dynamique structure tout un groupe, la parole peut devenir anxiogène. Les personnes apprennent à se protéger, les désaccords se polarisent et la critique prend plus de place que le chemin de restauration.",
+        consequences: ["Climat de crainte ou de soupçon", "Polarisation autour des désaccords", "Découragement face à une exigence sans chemin praticable"],
+      },
+      rebalancing: [
+        { code: "A", contribution: "La sensibilité apostolique transforme l’interpellation en réponse concrète et responsable." },
+        { code: "E", contribution: "La sensibilité évangéliste rend l’appel audible comme une invitation portée par l’espérance." },
+        { code: "S", contribution: "La sensibilité pastorale maintient la relation et accompagne le changement dans la durée." },
+        { code: "T", contribution: "La sensibilité doctorale replace une perception dans son contexte et aide à éprouver son interprétation." },
+      ],
+    },
     growthPractices: ["Formuler une invitation avec chaque interpellation", "Faire relire le fond et la forme d’un message sensible", "Nommer aussi les signes de grâce déjà présents"],
   },
   E: {
@@ -96,6 +136,23 @@ export const APEST_REPORT_PROFILES: Record<ApestCode, ApestReportProfile> = {
       { title: "L’enthousiasme doit laisser une liberté", description: "La force d’une invitation peut devenir pression si elle ne respecte pas le rythme et les questions de l’autre." },
       { title: "La simplicité n’exclut pas la profondeur", description: "Un message accessible reste appelé à conduire vers la formation, la communauté et une foi qui mûrit." },
     ],
+    imbalance: {
+      title: "Quand l’invitation devient recherche de réponse",
+      individual: {
+        description: "Ton désir de rejoindre les personnes peut se déséquilibrer lorsque la réponse visible devient plus importante que leur liberté et leur maturation. La nouveauté relationnelle risque alors de remplacer la profondeur.",
+        signs: ["Tu recherches rapidement une décision ou un signe d’adhésion.", "Tu te disperses entre de nombreuses nouvelles relations.", "Tu perds de l’énergie lorsque l’accompagnement devient lent ou discret."],
+      },
+      community: {
+        description: "Une communauté portée presque exclusivement par cette dynamique peut attirer sans intégrer. Elle donne beaucoup de valeur au premier pas, mais moins aux racines, à la formation et aux relations qui rendent la foi durable.",
+        consequences: ["Engagements nombreux mais peu accompagnés", "Rotation rapide des personnes nouvelles", "Confusion entre visibilité, croissance et transformation"],
+      },
+      rebalancing: [
+        { code: "A", contribution: "La sensibilité apostolique construit les parcours et les structures qui prolongent le premier élan." },
+        { code: "P", contribution: "La sensibilité prophétique protège la vérité du message et la cohérence de la réponse." },
+        { code: "S", contribution: "La sensibilité pastorale transforme la rencontre en relation fidèle et en appartenance." },
+        { code: "T", contribution: "La sensibilité doctorale aide la personne à comprendre, approfondir et transmettre ce qu’elle découvre." },
+      ],
+    },
     growthPractices: ["Accompagner une personne au-delà de sa première réponse", "Écouter son histoire avant de partager la tienne", "Former une autre personne à témoigner avec ses propres mots"],
   },
   S: {
@@ -121,6 +178,23 @@ export const APEST_REPORT_PROFILES: Record<ApestCode, ApestReportProfile> = {
       { title: "Le groupe doit rester ouvert", description: "Une forte cohésion peut devenir un cercle fermé si l’accueil de nouvelles personnes n’est plus intentionnel." },
       { title: "Le confort n’est pas toujours la croissance", description: "Accompagner signifie parfois encourager un pas exigeant, une responsabilité ou un changement nécessaire." },
     ],
+    imbalance: {
+      title: "Quand le soin devient surprotection",
+      individual: {
+        description: "Ta disponibilité peut se déséquilibrer lorsque tu te sens responsable de la paix, des émotions ou du parcours de chacun. Pour éviter la souffrance, tu risques de porter à la place des autres ou de retarder une conversation nécessaire.",
+        signs: ["Tu dis oui alors que tes limites sont déjà dépassées.", "Tu évites le conflit pour préserver une harmonie apparente.", "Tu protèges une personne d’un pas qu’elle pourrait apprendre à faire."],
+      },
+      community: {
+        description: "Lorsqu’un groupe privilégie toujours la sécurité et le confort, il peut se refermer sur ses liens existants. Les conflits restent souterrains, la mission ralentit et quelques personnes finissent par porter presque tout le soin.",
+        consequences: ["Épuisement des personnes qui accompagnent", "Résistance aux changements nécessaires", "Dépendance relationnelle et difficulté à accueillir de nouveaux venus"],
+      },
+      rebalancing: [
+        { code: "A", contribution: "La sensibilité apostolique rappelle la mission et encourage chacun à prendre une responsabilité." },
+        { code: "P", contribution: "La sensibilité prophétique nomme avec courage ce que l’harmonie apparente ne doit pas cacher." },
+        { code: "E", contribution: "La sensibilité évangéliste garde le cercle ouvert et invite de nouvelles personnes à entrer." },
+        { code: "T", contribution: "La sensibilité doctorale clarifie les limites, les étapes et les apprentissages de l’accompagnement." },
+      ],
+    },
     growthPractices: ["Poser une limite claire avant l’épuisement", "Aider sans faire à la place de l’autre", "Associer l’accueil à une invitation à grandir"],
   },
   T: {
@@ -146,6 +220,23 @@ export const APEST_REPORT_PROFILES: Record<ApestCode, ApestReportProfile> = {
       { title: "La maturité dépasse la connaissance", description: "La transformation spirituelle se reconnaît aussi dans l’amour, l’obéissance, le service et les fruits relationnels." },
       { title: "L’auditoire détermine la pédagogie", description: "Une explication brillante peut rester inaccessible si elle ne part pas de ce que la personne comprend déjà." },
     ],
+    imbalance: {
+      title: "Quand la compréhension devient immobilité",
+      individual: {
+        description: "Ta recherche de clarté peut se déséquilibrer lorsque tu attends de tout comprendre avant d’agir. Le souci d’exactitude risque alors de prendre le pas sur l’écoute, l’expérimentation et l’obéissance dans l’incertitude.",
+        signs: ["Tu retardes une décision en attendant une certitude complète.", "Tu corriges une formulation avant d’avoir entendu l’intention.", "Tu utilises l’analyse pour éviter le risque ou la vulnérabilité."],
+      },
+      community: {
+        description: "Une communauté gouvernée par cette seule dynamique peut devenir très informée mais peu mobile. La connaissance crée une hiérarchie implicite, l’expérimentation paraît suspecte et les personnes moins à l’aise avec les mots se sentent en retrait.",
+        consequences: ["Paralysie par l’analyse", "Distance entre enseignement et pratique", "Dévalorisation involontaire des contributions moins académiques"],
+      },
+      rebalancing: [
+        { code: "A", contribution: "La sensibilité apostolique invite à tester, apprendre en chemin et transformer une idée en pratique." },
+        { code: "P", contribution: "La sensibilité prophétique relie le discernement à une réponse concrète et courageuse." },
+        { code: "E", contribution: "La sensibilité évangéliste rend la vérité accessible, vivante et tournée vers une personne réelle." },
+        { code: "S", contribution: "La sensibilité pastorale adapte la transmission au rythme, à l’histoire et aux besoins de chacun." },
+      ],
+    },
     growthPractices: ["Demander ce que l’autre a réellement compris", "Associer chaque enseignement à une mise en pratique", "Transmettre un sujet à quelqu’un qui pourra ensuite l’enseigner"],
   },
 };
@@ -324,7 +415,7 @@ export function getApestCombination(dominant: ApestCode, secondary: ApestCode) {
 export const APEST_REPORT_SOURCE_NOTE = {
   internal: "Contenus Ministry School consolidés à partir des supports APEST transmis et déjà intégrés.",
   douglas: "Certains repères de reconnaissance et de multiplication sont adaptés de Douglas Witherup, Multipliers: Unlocking the Five Mindsets of Multiplication, chapitre 6, p. 79-91.",
-  fiveQ: "Les portraits et combinaisons sont des synthèses éditoriales originales élaborées à partir du cadre APEST et du fichier 5Q Central fourni. Aucun texte du rapport commercial n’est reproduit ou traduit littéralement.",
+  fiveQ: "Les passages identifiés comme tels proviennent de 5Q Central et sont publiés en traduction française avec l’autorisation communiquée par Ministry School. Le texte anglais original est conservé séparément. Les analyses communautaires et les pistes de complémentarité restent des contenus éditoriaux Ministry School.",
 } as const;
 
 export function validateApestCombinationCoverage() {

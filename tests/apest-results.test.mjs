@@ -9,6 +9,7 @@ import { matchApestParticipant, normalizeApestText } from "../src/lib/apest/matc
 import { parseApestRows, readApestWorkbook, suggestApestColumnMapping } from "../src/lib/apest/import.ts";
 import { parseManualApestInput } from "../src/lib/apest/manual.ts";
 import { APEST_COMBINATIONS, APEST_REPORT_PROFILES, getApestCombination, validateApestCombinationCoverage } from "../src/lib/apest/report-content.ts";
+import { FIVEQ_COMBINATION_TRANSLATIONS, FIVEQ_ORIGINAL_CONTENT, FIVEQ_PROFILE_TRANSLATIONS, getFiveQOriginalCombination, getFiveQOriginalProfile } from "../src/lib/apest/fiveq-content.ts";
 
 const students = [
   { id: "camille", fullName: "Camille D’Arc", email: "camille@ministry.test" },
@@ -77,23 +78,38 @@ test("la restitution enrichie conserve les contenus APEST et suit le parcours é
     assert.equal(report.keywords.length, 10);
     assert.ok(report.overview.length >= 2);
     assert.ok(report.blindSpots.length >= 4);
+    assert.ok(report.imbalance.individual.signs.length >= 3);
+    assert.ok(report.imbalance.community.consequences.length >= 3);
+    assert.equal(report.imbalance.rebalancing.length, 4);
+    assert.deepEqual(new Set(report.imbalance.rebalancing.map((item) => item.code)), new Set(APEST_CODES.filter((other) => other !== code)));
+
+    const fiveQ = FIVEQ_PROFILE_TRANSLATIONS[code];
+    const original = getFiveQOriginalProfile(code);
+    assert.ok(fiveQ.snapshot.length > 50);
+    assert.ok(fiveQ.overview.length >= 3);
+    assert.ok(fiveQ.blindSpots.points.length >= 7);
+    assert.equal(fiveQ.functions.length, 5);
+    assert.ok(original.snapshot.description.length > 50);
   }
 
   const source = readFileSync("src/app/etudiant/identite/sensibilites-ministerielles/ResultExperience.tsx", "utf8");
-  const headings = ["Mon profil APEST", "Mes cinq sensibilités ministérielles", "La complémentarité de mes deux sensibilités", "Jésus, le modèle des cinq sensibilités", "Grandir dans mon appel"];
+  const headings = ["Mon profil APEST", "Mes cinq sensibilités ministérielles", "Les risques de déséquilibre", "La complémentarité de mes deux sensibilités", "Jésus, le modèle des cinq sensibilités", "Grandir dans mon appel"];
   for (const heading of headings) {
     assert.ok(source.includes(heading), `${heading} doit apparaître dans la restitution`);
   }
   assert.match(APEST_EDITORIAL.adaptedSource, /Douglas Witherup/);
   assert.match(source, /Ma sensibilité \{rank\}/);
   assert.match(source, /Scores APEST sur 50/);
-  assert.match(readFileSync("src/lib/apest/report-content.ts", "utf8"), /Aucun texte du rapport commercial n’est reproduit ou traduit littéralement/);
+  assert.match(readFileSync("src/lib/apest/report-content.ts", "utf8"), /publiés en traduction française avec l’autorisation/);
+  assert.match(source, /Source : \{FIVEQ_SOURCE_LABEL\}/);
   assert.doesNotMatch(source, /sourcePages|contentType|sourceRef/);
   assert.doesNotMatch(source, /[–—]/);
 });
 
 test("les vingt combinaisons ordonnées disposent chacune d’une restitution spécifique", () => {
   assert.equal(Object.keys(APEST_COMBINATIONS).length, 20);
+  assert.equal(Object.keys(FIVEQ_COMBINATION_TRANSLATIONS).length, 20);
+  assert.equal(Object.keys(FIVEQ_ORIGINAL_CONTENT.combinations).length, 20);
   assert.equal(validateApestCombinationCoverage(), true);
   for (const dominant of APEST_CODES) {
     for (const secondary of APEST_CODES) {
@@ -106,6 +122,11 @@ test("les vingt combinaisons ordonnées disposent chacune d’une restitution sp
       assert.equal(combination.contributions.length, 3);
       assert.equal(combination.tensions.length, 3);
       assert.equal(combination.growthQuestions.length, 3);
+      const fiveQ = FIVEQ_COMBINATION_TRANSLATIONS[`${dominant}_${secondary}`];
+      const original = getFiveQOriginalCombination(dominant, secondary);
+      assert.ok(fiveQ.snapshot.length > 50);
+      assert.ok(fiveQ.description.length >= 2);
+      assert.ok(original?.snapshot.description.length > 50);
     }
   }
 });

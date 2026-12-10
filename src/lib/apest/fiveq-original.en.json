@@ -1,0 +1,772 @@
+{
+  "source": "5Q Central, fichier JavaScript fourni",
+  "language": "en",
+  "profiles": {
+    "Apostolic": {
+      "snapshot": {
+        "description": "Apostolic leaders are movement catalysts who extend the Gospel, pioneer new works, and sustain vision. They mobilize others and steward the Church's mission with strategic boldness and deep conviction. Innovation, adaptability, and multiplication mark their path."
+      },
+      "overview": [
+        "Apostolic individuals are uniquely wired to see the big picture, initiate new expressions of Jesus’ kingdom (including new forms of the church), as well as extend the Gospel into new places. Empowered by the Holy Spirit, they carry a deep sense of purpose and are often drawn to the edges, places where innovation, risk, and pioneering are required.",
+        "In its mature expression, the apostolic gift catalyzes movement. Apostles spark momentum, mobilize leaders, and nurture the foundational DNA of the Church. They are stewards of mission and vision, charged with preserving the theological and organizational integrity of the Body of Christ. Apostolic leaders often operate across systems, helping the Church adapt, grow, and sustain healthy forms of life and mission.",
+        "They thrive in environments that require strategic thinking, creative solutions, and bold faith. They play a critical role in launching new works, church planting, leadership development, and systemic renewal."
+      ],
+      "characteristics": [
+        "Visionary and future-oriented",
+        "Energized by starting new things",
+        "Crosses boundaries: intellectually, socially, culturally",
+        "Strategic, innovative, and systems-minded",
+        "Values scalability, adaptability, and multiplication",
+        "Resists the status quo; thrives on forward movement",
+        "Builds deep relationships in decentralized or translocal ways"
+      ],
+      "blindSpots": {
+        "info": "Unrefined apostolic leadership can cause friction. Watch for:",
+        "points": [
+          "Vision becoming dogma",
+          "Control or manipulation to drive outcomes",
+          "Disregard for relational or emotional dynamics",
+          "Frustration with perceived slow results",
+          "Boredom with routine or follow-through",
+          "Treating people as tools rather than team members",
+          "Resistance to feedback or accountability"
+        ]
+      },
+      "impact": {
+        "info": "Extension – Living as One Who Is Sent.",
+        "heading": "As an apostolic person, your influence comes through vision and movement. Let your passion spark others, but also create space for collaboration, feedback, and support. Others may not see what you see right away. Help them connect the dots.",
+        "points": [
+          "Cast vision boldly but anchor it with shared language and strategy.",
+          "Surround yourself with complementary gifts, especially prophets, evangelists, and shepherds, to ensure balance and sustainability."
+        ],
+        "footer": "Envision both individuals and systems. Whether you influence one person or lead on a large scale, your gift brings momentum and clarity when rooted in humility and discernment."
+      },
+      "functions": [
+        {
+          "id": 1,
+          "icon": "Scriptures",
+          "title": "Extend the Gospel Through Mission",
+          "subtitle": "Lead the Church into new places and people groups, always pushing toward the edges."
+        },
+        {
+          "id": 2,
+          "icon": "Brain",
+          "title": "Seed and Steward Movement DNA",
+          "subtitle": "Plant and replicate the foundational values, practices, and vision of the Church."
+        },
+        {
+          "id": 3,
+          "icon": "Wisdom",
+          "title": "Guard Vision and Culture",
+          "subtitle": "Protect the integrity of the mission by aligning strategy, values, and theological foundations."
+        },
+        {
+          "id": 4,
+          "icon": "Training",
+          "title": "Mobilize for Impact",
+          "subtitle": "Activate people, leaders, and resources to pursue bold Kingdom initiatives."
+        },
+        {
+          "id": 5,
+          "icon": "Resources",
+          "title": "Pioneer and Adapt",
+          "subtitle": "Initiate new works with innovation and agility, taking wise risks to expand God's mission."
+        }
+      ],
+      "secondary": {
+        "title": "Apostolic",
+        "subtitle": "Your additional spiritual gift",
+        "overview": {
+          "content": [
+            "The term \"apostle\" comes from the Greek apostolos, meaning \"sent one\", a messenger commissioned to carry the mission forward. This is the essence of apostolic gifting: initiating, pioneering, and extending the message and movement of Jesus into new contexts.",
+            "This is a ministry of both innovation and stewardship. Apostolic individuals carry the impulse to start new things, whether ministries, communities, systems, or ideas. At the same time, they also act as guardians of the DNA: keeping the Church aligned with its core identity, values, and mission.",
+            "Even if apostolic gifting is not your dominant capacity, you may still sense a call to lead change, spark new ideas, or support structures that multiply mission. As your apostolic instincts grow, so too will your influence in shaping culture, vision, and future pathways."
+          ]
+        },
+        "impact": {
+          "heading": "Extension – The One Who Is Sent",
+          "icon": "arrowsOut",
+          "impactheader": "You are someone who helps extend God’s mission through ideas, relationships, and structures. As you grow in this capacity:",
+          "points": [
+            "Lean into your passion, and let your excitement for the mission energize others.",
+            "Invite others into the process. Collaborate across APEST perspectives to shape a more holistic vision.",
+            "Clarify the why behind the work. Help others see the connections between people, resources, and mission goals.",
+            "Practice patient communication. What feels clear to you may be new to others. Clarify. Repeat. Inspire."
+          ],
+          "conclusion": "You don't need to have all the answers. But your presence and posture can help a community take bold steps into God's future."
+        }
+      }
+    },
+    "Prophetic": {
+      "snapshot": {
+        "description": "Prophets hear God's heart and call others to truth, justice, and alignment. They disrupt complacency, uncover what's hidden, and speak with clarity and conviction. Rooted in both compassion and courage, they guide the Church toward holy obedience."
+      },
+      "overview": [
+        "Prophets are those who hear the heart of God and help others hear it too. They are burdened with a longing for authenticity, integrity, and obedience. Prophetic individuals listen deeply, see with spiritual clarity, and speak out of a desire to align the people of God with the will of God.",
+        "They are often agitators for change, disrupting complacency in the Church and in culture. They call out compromise, uncover truth, and name the gap between who we are and who God is calling us to be. Some prophetic voices shine through art, music, prayer, or justice work. Others speak plainly and directly, naming reality when others remain silent.",
+        "Prophetic work is sacred and costly. Prophets often feel misunderstood or isolated. The weight of truth-telling can make the calling lonely. Yet in maturity, prophetic people do not grow hard or bitter. They stay rooted in compassion, joy, and hope. Like Jesus, they are both confrontational and tender, warning and welcoming, strong and surrendered."
+      ],
+      "characteristics": [
+        "Asks hard questions; challenges the status quo",
+        "Uncomfortable with superficial faith or institutional drift",
+        "Driven by intimacy with God and a longing for truth",
+        "Quick to sense injustice or misalignment",
+        "Communicates with passion, often creatively",
+        "Feels urgency for change “now”",
+        "Sees faithfulness as the core issue, not just effectiveness",
+        "Carries deep compassion, even when confronting hard truths"
+      ],
+      "blindSpots": {
+        "info": "Even a true prophet can become distorted when unrefined. Watch for these signs of immaturity:",
+        "points": [
+          "Confusing emotion with revelation",
+          "Insisting on being right over being redemptive",
+          "Spiritual elitism or “us vs. them” mentality",
+          "Harshness, impatience, or withdrawal when misunderstood",
+          "Using intensity to control or shame",
+          "Disregarding others’ callings or perspectives",
+          "Failing to test or submit their message in community",
+          "Prophetic ministry is distorted when the prophet is immature and speaks from their wounding."
+        ]
+      },
+      "impact": {
+        "info": "Living the Prophetic Life.",
+        "heading": "You carry insight others may not yet see. Your voice matters, but so does your posture.",
+        "points": [
+          "Speak with clarity, but also humility. Invite people into truth, don’t bludgeon them with it.",
+          "Let your passion be grounded in compassion. Your message is strongest when rooted in love.",
+          "Ask for feedback. Even prophets need help with tone, timing, and delivery.",
+          "Communicate creatively. Music, poetry, intercession, and action can speak what words cannot.",
+          "Serve with your whole life. Prophetic witness is more than what you say; it’s how you live."
+        ],
+        "footer": "Your gift is vital to the Body of Christ. You help us stay close to the heart of God, even when it’s costly. And that is a calling worth honoring and maturing."
+      },
+      "functions": [
+        {
+          "id": 1,
+          "icon": "Scriptures",
+          "title": "Keep God at the Center",
+          "subtitle": "Anchor communities in worship, prayer, and ongoing alignment with God’s presence and purpose."
+        },
+        {
+          "id": 2,
+          "icon": "Brain",
+          "title": "Call for Justice and Faithfulness",
+          "subtitle": "Challenge the Church to live in obedience, love, and covenant loyalty, especially in hard places."
+        },
+        {
+          "id": 3,
+          "icon": "Wisdom",
+          "title": "Speak Truth with Courage",
+          "subtitle": "Name spiritual drift, expose compromise, and call leaders and systems back to integrity."
+        },
+        {
+          "id": 4,
+          "icon": "Training",
+          "title": "Stir Holy Imagination",
+          "subtitle": "Awaken vision and repentance through intercession, creativity, and prophetic insight."
+        },
+        {
+          "id": 5,
+          "icon": "Resources",
+          "title": "Raise Prophetic Voices",
+          "subtitle": "Develop others in listening to God, discerning truth, and boldly declaring what they hear."
+        }
+      ],
+      "secondary": {
+        "title": "Prophetic",
+        "subtitle": "Your additional spiritual gift",
+        "overview": {
+          "heading": "The Voice That Calls Forward",
+          "content": [
+            "The prophetic function helps the Church stay aligned with God’s heart and character. Prophets are guardians of the covenant, calling people to holiness, truth, and justice. They are concerned with integrity: living a life that reflects who God is and what He values.",
+            "Even if prophecy is not your primary wiring, the prophetic capacity is still part of your discipleship. It helps you stay sensitive to God’s voice, aware of spiritual drift, and willing to speak truth in love. As you grow in this area, you become someone who strengthens the moral and spiritual foundation of your community."
+          ],
+          "growingContent": {
+            "title": "Growing in Prophetic Strength",
+            "subTitle1": "Even if prophecy isn’t your strongest instinct, you likely carry:",
+            "points": [
+              "A desire for integrity in your relationship with God",
+              "A longing for truth and justice to be taken seriously",
+              "An inner alertness when things feel “off” or spiritually shallow",
+              "A need to speak up when something doesn’t align with God’s purposes"
+            ],
+            "subTitle2": "These are signals that your prophetic muscles are present and ready to grow."
+          }
+        },
+        "impact": {
+          "heading": "Your Voice Matters",
+          "icon": "megaphoneGreen",
+          "impactheader": "You have a gift for helping others take God’s Word seriously, not in fear, but in faith.",
+          "points": [
+            "Share what you believe with confidence and humility.",
+            "Your clarity will bring reassurance to others who feel uncertain or unclear.",
+            "Don’t underestimate the power of quiet conviction; prophetic impact isn’t always loud.",
+            "Let your life (not just your words) point others toward deeper faithfulness."
+          ],
+          "conclusion": "Every disciple of Jesus needs to cultivate a prophetic edge. As you do, you’ll find yourself more attuned to God’s heart and more courageous in calling others toward it."
+        }
+      }
+    },
+    "Evangelistic": {
+      "snapshot": {
+        "description": "Evangelists share the Gospel with clarity, joy, and contagious hope. They build bridges between people and faith, helping others feel seen, invited, and inspired to respond to Jesus. Their presence often brings momentum, belonging, and purpose."
+      },
+      "overview": [
+        "Evangelists are carriers of good news and catalysts for growth. While all Christians are called to share the Gospel, evangelists embody this calling in a unique way. They help others hear, understand, and respond to the message of Jesus, and they do it with contagious joy.",
+        "Evangelists are natural connectors. They thrive on building bridges between people and communities, between the Church and the world. They speak clearly and compellingly, often drawing others toward faith with authenticity and hope. Whether in words, relationships, or presence, evangelists invite people to believe, belong, and become.",
+        "They often have strong emotional and social intelligence, making them sensitive to people’s stories and circumstances. This allows them to communicate in ways that feel personal, relevant, and transformative. Their presence often infuses a community with optimism, hospitality, and purpose.",
+        "Outside the Church, evangelistic types often show up as entrepreneurs, communicators, marketers, or motivational leaders, people who draw others into meaningful movements and ideas."
+      ],
+      "characteristics": [
+        "Passionate communicator of Jesus and the Gospel",
+        "Draws others in; creates belonging",
+        "Persuasive and socially intuitive",
+        "Focused on conversion and faith response",
+        "Enthusiastic and motivating",
+        "Sees people as spiritually significant",
+        "Naturally shares stories and invites others into them",
+        "Values simplicity and clarity of message",
+        "Bridges cultural gaps and keeps things relevant",
+        "Needs personal response to feel mission success"
+      ],
+      "blindSpots": {
+        "info": "Unrefined evangelistic gifting can veer into:",
+        "points": [
+          "Being overly driven by numbers or novelty",
+          "Tendency to pragmatism “if it works, it must be right’",
+          "Seeking affirmation more than fruit",
+          "Prioritizing charisma over character",
+          "Skimming the surface of relationships",
+          "Trading short-term decisions for long-term discipleship",
+          "Neglecting those already within the church",
+          "Mistaking decisions for transformation",
+          "Undervaluing theological depth or spiritual practices"
+        ]
+      },
+      "impact": {
+        "info": "Living Out the Evangelist’s Call.",
+        "heading": "You believe the Church should be a place of welcome, and you help make that happen.",
+        "points": [
+          "Form meaningful relationships. Your relational warmth builds trust and credibility.",
+          "Help people take their next step. From first-time faith to long-term belonging, your encouragement matters.",
+          "Bridge gaps. Whether across cultures, generations, or spiritual backgrounds, your voice helps others find their way home.",
+          "Stay rooted in Christ. Your passion is powerful, but it’s most effective when grounded in prayer, Scripture, and maturity."
+        ],
+        "footer": "You are an ambassador of good news. In a world full of fear and disconnection, your presence makes the hope of Jesus real and irresistible."
+      },
+      "functions": [
+        {
+          "id": 1,
+          "icon": "Scriptures",
+          "title": "Create a Culture of Invitation",
+          "subtitle": "Foster environments where people feel welcome, seen, and invited into life with Jesus."
+        },
+        {
+          "id": 2,
+          "icon": "Brain",
+          "title": "Proclaim a Clear Gospel",
+          "subtitle": "Communicate the good news in ways that are simple, relevant, and easy to receive."
+        },
+        {
+          "id": 3,
+          "icon": "Wisdom",
+          "title": "Lead with Joy and Energy",
+          "subtitle": "Bring contagious enthusiasm and a hopeful spirit that draws others toward faith."
+        },
+        {
+          "id": 4,
+          "icon": "Training",
+          "title": "Equip Everyday Witnesses",
+          "subtitle": "Train others to naturally and confidently share their faith through words and action."
+        },
+        {
+          "id": 5,
+          "icon": "Resources",
+          "title": "Hold Space for the Seeking",
+          "subtitle": "Welcome outsiders with grace, helping them find belonging as they explore belief."
+        }
+      ],
+      "secondary": {
+        "title": "Evangelistic",
+        "subtitle": "Your additional spiritual gift",
+        "overview": {
+          "heading": "The Bridge Builder",
+          "content": [
+            "Evangelism is the joyful task of sharing the good news of Jesus with others. While some are especially gifted as evangelists, every follower of Christ is called to embody and share the hope of the Gospel in everyday life.",
+            "At its heart, the evangelistic function is about helping people encounter the message of Jesus in ways they can understand, trust, and respond to. Evangelists help others feel seen, welcomed, and invited into something bigger than themselves. They are storytellers and bridge-builders, connecting people to the person and purpose of Jesus.",
+            "Even if this isn’t your strongest area, growing in your evangelistic capacity means growing in clarity, hospitality, and boldness. The more you develop this part of your spiritual life, the more natural it will become to talk about what matters most."
+          ]
+        },
+        "impact": {
+          "heading": "Helping Others Find Belonging",
+          "icon": "churchGreen",
+          "impactheader": "You believe the Church is a place where people should feel welcome and find home, and that true belonging begins with a relationship with Jesus.",
+          "points": [
+            "Start with relationships. Be present, kind, and trustworthy in your community. Your love will speak louder than your words.",
+            "Let your life tell a story. Even simple conversations can open doors to deeper truths.",
+            "Keep it real. You don’t have to be a preacher to share good news. Share your story. Ask questions. Listen well."
+          ],
+          "conclusion": "As you grow in your evangelistic voice, you’ll become more confident in helping others take a step closer to Jesus, and that’s how movements begin."
+        }
+      }
+    },
+    "Shepherding": {
+      "snapshot": {
+        "description": "Shepherds nurture people with care, presence, and wisdom. They create safe spaces for growth and guide others with compassion. Deeply relational, they strengthen the Church through love, connection, and spiritual maturity."
+      },
+      "overview": [
+        "Shepherds are relational leaders whose primary calling is to cultivate healthy, loving, and spiritually mature communities. At their best, shepherds create safe spaces for growth, healing, and connection. They express the heart of God through presence, protection, and pastoral wisdom.",
+        "Shepherds are attentively tuned in to the emotional and spiritual needs of others. They remember names, notice small changes, and show up when it matters most. Their strength lies in nurturing people over time, walking patiently with others through the highs and lows of life.",
+        "While some shepherds lead small groups, others care for large communities. What defines a true shepherd is not the size of influence, but the depth of love. They know and are known. They are humanizers, protectors, disciplers, and they keep the relational glue of the Body of Christ strong."
+      ],
+      "characteristics": [
+        "Creates environments that are both safe and stretching",
+        "Compassionate, discerning, and relationally wise",
+        "Brings unity and healing to fractured communities",
+        "Sees spiritual and emotional growth as intertwined",
+        "Naturally protects and nurtures others",
+        "Helps people feel seen, known, and respected",
+        "Values the development of others and their flourishing",
+        "Tends to the “spiritual ecology” of a group or organization",
+        "Offers care without removing responsibility"
+      ],
+      "blindSpots": {
+        "info": "The shepherd’s heart can sometimes become overextended or self-referencing. Be mindful of:",
+        "points": [
+          "Taking on others’ burdens as your own",
+          "Avoiding necessary conflict for the sake of peace",
+          "Becoming co-dependent or over-involved",
+          "Lacking boundaries, time management, or delegation",
+          "Measuring success solely by how “liked” or needed you feel",
+          "Being so focused on care that mission or challenge is neglected."
+        ]
+      },
+      "impact": {
+        "info": "Creating Space for Growth.",
+        "heading": "You carry a sacred gift: helping people feel known, loved, and safe enough to grow.",
+        "points": [
+          "Create environments that welcome the whole person: emotionally, spiritually, relationally.",
+          "Trust your instincts to recognize growth and speak encouragement aloud.",
+          "Be mindful of your emotional energy; don’t carry others in ways that wear you down.",
+          "Stretch people toward maturity; don’t settle for just comfort.",
+          "Use your relational insight to disciple others into the image of Christ."
+        ],
+        "footer": "People will often open up around you, and your empathy gives them permission. As you lead them inward and forward, they’ll find belonging, healing, and purpose in the family of God."
+      },
+      "functions": [
+        {
+          "id": 1,
+          "icon": "Scriptures",
+          "title": "Build Relationally Rich Community",
+          "subtitle": "Foster an environment of care, inclusion, and connection where people feel known and valued."
+        },
+        {
+          "id": 2,
+          "icon": "Brain",
+          "title": "Create Safe Spaces for Healing",
+          "subtitle": "Offer emotional and spiritual refuge through presence, empathy, and consistent support."
+        },
+        {
+          "id": 3,
+          "icon": "Wisdom",
+          "title": "Guide Relational Discipleship",
+          "subtitle": "Ensure that growth pathways are grounded in trusted relationships and personal investment."
+        },
+        {
+          "id": 4,
+          "icon": "Training",
+          "title": "Protect the Flock",
+          "subtitle": "Safeguard the community from unhealthy dynamics by setting wise boundaries and addressing harm."
+        },
+        {
+          "id": 5,
+          "icon": "Resources",
+          "title": "Anchor in Times of Change",
+          "subtitle": "Provide stability and pastoral presence when others feel unsettled, overwhelmed, or disconnected."
+        }
+      ],
+      "secondary": {
+        "title": "Shepherding",
+        "subtitle": "Your additional spiritual gift",
+        "overview": {
+          "heading": "The Heart of Care",
+          "content": [
+            "The shepherding function helps cultivate a relationally healthy and spiritually grounded community. Even if shepherding isn’t your strongest gifting, you likely carry a growing desire to care for others, strengthen relationships, and promote belonging.",
+            "Shepherds focus on the well-being of people, helping them grow in maturity, stay connected, and experience the love of Christ through trusted relationships. This capacity becomes more visible as you respond with empathy, patience, and presence in the lives of others."
+          ]
+        },
+        "impact": {
+          "heading": "Creating Space for Growth",
+          "icon": "Island",
+          "impactheader": "You have the ability to provide a safe and supportive environment where others can grow spiritually and relationally.",
+          "points": [
+            "Be intentional about creating meaningful, trusting relationships",
+            "Look for ways to encourage those around you",
+            "Stay aware of emotional boundaries so your care remains healthy and sustainable"
+          ],
+          "conclusion": "As you grow in this area, your steady presence and thoughtful care will strengthen the relational fabric of your community."
+        }
+      }
+    },
+    "Teaching": {
+      "snapshot": {
+        "description": "Teaching leaders cultivate clarity, wisdom, and spiritual depth. They help others grasp truth in ways that shape thinking, living, and discipleship. With insight and care, they guide the community into meaningful understanding and maturity."
+      },
+      "overview": [
+        "The teaching function is centered on cultivating understanding, helping others grasp the truth of God in ways that are both meaningful and transformative. Teachers don’t just relay information; they shape how people think, live, and grow in wisdom.",
+        "Teachers have a passion for clarity. They help people make sense of Scripture, faith, and life itself. Their gift lies in translating complexity into insight and application, creating pathways to understanding that lead to personal formation.",
+        "While apostles guard the foundational ideas of the Church, and prophets call for covenant faithfulness, teachers guide the community into depth and comprehension. They are disciple-makers who love learning and want others to grow in knowledge and maturity alongside them.",
+        "Teaching, biblically, is not speculative; it is participatory. The best teachers live what they teach. They embody wisdom, not just explain it."
+      ],
+      "characteristics": [
+        "Communicates truth clearly and persuasively",
+        "Helps others understand, not just know",
+        "Explores complex ideas and distills them for others",
+        "Creates systems, processes, and learning environments",
+        "Thinks deeply and teaches practically",
+        "Guided by a love for wisdom and formation",
+        "Encourages exploration and discovery",
+        "Patient with learners, aware of where others are starting from"
+      ],
+      "blindSpots": {
+        "info": "The passion to teach can become imbalanced without maturity. Watch for:",
+        "points": [
+          "Prioritizing being “right” over being loving",
+          "Becoming rigid or dismissive of other perspectives",
+          "Valuing theology more than people",
+          "Taking questions or critique personally",
+          "Overloading others with information",
+          "Struggling with flexibility or adapting to your audience"
+        ]
+      },
+      "impact": {
+        "info": "Helping Others Understand and Grow",
+        "heading": "You have a deep desire for people to grasp the truth of God, and live it out.",
+        "points": [
+          "Step into spaces where teaching matters: small groups, mentoring, writing, or curriculum design.",
+          "Find your voice and method, whether it’s storytelling, visuals, writing, or one-on-one coaching.",
+          "Focus not just on what you’re saying, but how others are receiving it.",
+          "Adjust your approach for different contexts. Some need simplicity, others need depth."
+        ],
+        "footer": "Your clarity brings confidence. Your insight brings assurance. Your care in how you explain helps people feel grounded, curious, and more connected to God’s truth. That’s the heart of a teacher: turning knowledge into transformation."
+      },
+      "functions": [
+        {
+          "id": 1,
+          "icon": "Scriptures",
+          "title": "Cultivate a Learning Culture",
+          "subtitle": "Create environments where spiritual growth, curiosity, and understanding are valued and actively pursued."
+        },
+        {
+          "id": 2,
+          "icon": "Brain",
+          "title": "Faithfully Teach Scripture",
+          "subtitle": "Interpret and communicate biblical truth in ways that are clear, contextual, and transformative."
+        },
+        {
+          "id": 3,
+          "icon": "Wisdom",
+          "title": "Design Discipleship Tools",
+          "subtitle": "Develop studies, systems, and experiences that help others grow in faith and wisdom."
+        },
+        {
+          "id": 4,
+          "icon": "Training",
+          "title": "Inspire Curiosity",
+          "subtitle": "Encourage thoughtful questions, spiritual exploration, and a hunger for deeper understanding."
+        },
+        {
+          "id": 5,
+          "icon": "Resources",
+          "title": "Form for Transformation",
+          "subtitle": "Focus on truth that leads to change, helping others live out what they learn, not just know more."
+        }
+      ],
+      "secondary": {
+        "title": "Teaching",
+        "subtitle": "Your additional spiritual gift",
+        "overview": {
+          "heading": "The Wisdom Keeper",
+          "content": [
+            "Teaching plays a vital role in helping others grasp the wisdom of God and apply it meaningfully to life. Even if this isn’t your primary strength, a developing teaching capacity allows you to bring clarity, insight, and thoughtful guidance to those around you.",
+            "Biblically, teaching is about passing on truth in ways that lead to formation, rather than just imparting information. It involves discerning what’s true, integrating it with lived experience, and helping others understand it for themselves.",
+            "As you grow in this area, your insight and ability to explain things clearly can build up the faith of others and deepen their trust in God."
+          ]
+        },
+        "impact": {
+          "heading": "Helping Others Understand Truth",
+          "icon": "bookOpenText",
+          "impactheader": "You likely have a growing ability to make truth understandable and applicable.",
+          "points": [
+            "Look for places to share what you’ve learned through teaching, small group facilitation, or mentoring",
+            "Offer clear, thoughtful insights that help others grow",
+            "Focus on how people are receiving what’s shared, not just how much you know"
+          ],
+          "conclusion": "Your care in communicating truth will help others feel grounded, equipped, and more confident in their journey of faith."
+        }
+      }
+    }
+  },
+  "combinations": {
+    "apostolic_prophetic": {
+      "snapshot": {
+        "description": "The Apostle Prophet blends bold vision with prophetic urgency. They initiate movement with conviction, calling people to align with God's purposes and take transformative action."
+      },
+      "detailed": {
+        "shortTitle": "Great cause requires great movement",
+        "description": [
+          "The Apostle Prophet is a person who seeks to innovatively extend the unique impact of the organization. Imbued with a sense of passion and commitment, the mature AP will have a sense of the strategy and vision and will call others to alignment with their confident sense of purpose.",
+          "The AP’s sense of clarity of system, design, and vision (A) will be supplemented by a keen sense of urgency (P) and therefore will tend to sound like a clarion call to action and responsibility to those around them.",
+          "In terms of the purpose and mission of the church, AP sensibilities will tend towards mission but will take an incarnational approach (contextualization) seriously, going out into the world and going deep into culture. The AP will tend to be very confident in their vision but can tend to come off as very impersonal and demanding."
+        ]
+      }
+    },
+    "apostolic_evangelistic": {
+      "snapshot": {
+        "description": "The Apostle Evangelist ignites action through a compelling gospel vision. They inspire commitment, mobilize people for mission, and build momentum for Kingdom expansion."
+      },
+      "detailed": {
+        "shortTitle": "I am called to bring faith to others",
+        "description": [
+          "The Apostle Evangelist’s impact on others comes through their expansive view of the Gospel message and its application individually and corporately. This is one of the task-driven ministry styles, imbued with a great sense of urgency and a sense of knowing what they must do. The AE seeks out committed individuals and recruits them into the movement.",
+          "As a big risk-taker and innovator, the AE engages people by inspiring them to take relative risks for the cause. The ultimate motivation of the Apostle Evangelist is to activate the community to join in the movement to spread the Kingdom of God."
+        ]
+      }
+    },
+    "apostolic_shepherding": {
+      "snapshot": {
+        "description": "The Apostle Shepherd leads with heart and vision. They pioneer mission while nurturing people into community, balancing challenge and care as they move the church outward."
+      },
+      "detailed": {
+        "shortTitle": "God so loved the world, so I must go",
+        "description": [
+          "The Apostle Shepherd is a humanizer of causes, mission and purpose. The impact of the AS is to connect people to the broader, translocal, mission of the church or organization. Driven by a broader vision of what must be, they are able to help others around them connect to that vision.",
+          "As visionaries with a high EQ, they are able to lead people without losing them on the journey. The AS is also able to develop people in the context of an adventurous learning environment. As natural pioneers and adventurers, they will create a sense of camaraderie through taking risks and engaging with challenges as a group.",
+          "As visionaries with a high EQ, they are able to lead people without losing them on the journey. The AS is also able to develop people in the context of an adventurous learning environment. As natural pioneers and adventurers, they will create a sense of camaraderie through taking risks and engaging with challenges as a group."
+        ]
+      }
+    },
+    "apostolic_teaching": {
+      "snapshot": {
+        "description": "The Apostle Teacher pioneers with deep insight. They communicate truth with clarity, equipping others to understand and advance God's mission across new frontiers."
+      },
+      "detailed": {
+        "shortTitle": "We are sent, therefore we must understand",
+        "description": [
+          "The Apostle Teacher inspires by communicating the need to pioneer new endeavors. They take time to understand and then to explain so others can grasp the inner dynamics of mission. The AT has a keen sense of systems and paradigms, particularly as it relates to the inherent logic of Christianity as a whole.",
+          "Given their love of foundational ideas and concepts, the AT will tend to be creative and inventive with words, articulating ideas that seem to illuminate the core of things. The AT will tend to promote active forms of learning, choosing action-reflection approaches in training over the classroom.",
+          "S/he is motivated to advance Jesus's cause inwardly through personal integration, but is especially concerned with extending it outwardly, crossing boundaries to advance the cause. The AT is thus a natural leader, working theologian, and philosophe, and can become a thought leader in his/her mature form. For the AT, ideas serve the cause."
+        ]
+      }
+    },
+    "prophetic_apostolic": {
+      "snapshot": {
+        "description": "The Prophet Apostle is driven by conviction and mission. With a deep sense of calling and urgency, they mobilize others to act on God's purposes with bold, sacrificial commitment."
+      },
+      "detailed": {
+        "shortTitle": "We need to go, because God says so",
+        "description": [
+          "The Prophet Apostle will always have a personal involvement and sacrificial commitment to their particular cause.  They can be highly sensitive to the Holy Spirit, the heart of God for the world, and they design a plan to do something about it.  They demand faith and obedience.",
+          "As a person oriented towards God and/or justice-holiness, the PA sees the world through a lens of great causes and can forcefully call people to align with them. The PA will seek to ensure that the Church is faithfully aligned with God and his purposes in the world.",
+          "They have a great sense of \"why\" (P) as well as a keen sense of \"how\" (A).  They advocate for God’s ways over human technique. In terms of leadership, the PAs will tend to focus their efforts around singular and demanding causes. (e.g. civil rights, prayer, political issues, etc.)."
+        ]
+      }
+    },
+    "prophetic_evangelistic": {
+      "snapshot": {
+        "description": "The Prophet Evangelist combines bold truth with heartfelt appeal. They speak with clarity and compassion, calling people to respond to God's mission and become active agents of change."
+      },
+      "detailed": {
+        "shortTitle": "God cares, therefore I will tell others",
+        "description": [
+          "The Prophet Evangelist is a person who is devoted to God and feels a strong call to be faithful in declaring his mission to redeem all people in Christ.",
+          "While the prophetic aspects of this person can sometimes be experienced as demanding and confrontational, the good-natured evangelistic dimension is able to keep people aligned and engaged with the cause.",
+          "As a prophet with high EQ, she/he can be very persuasive and has an ability to get people to respond. The communication of the PE is compelling, sharp, and inviting.The Prophet Evangelist’s motivation is that all people reached become active Kingdom agents of change and mission."
+        ]
+      }
+    },
+    "prophetic_shepherding": {
+      "snapshot": {
+        "description": "The Prophet Shepherd blends justice with care. Spiritually sensitive and socially engaged, they build communities marked by mercy, holiness, and commitment to God's cause."
+      },
+      "detailed": {
+        "shortTitle": "I care because God cares",
+        "description": [
+          "The Prophet Shepherd believes in the great causes of humanity and seeks to activate groups of people to also be an impact for the cause. They activate the community towards greater social awareness, responsibility, and change. They believe that our bonding to each other is founded in our obligation to God and to his call to holiness.",
+          "The PS has a strong sense of justice and mercy, seeking to be with the disenfranchised and see their needs met in a personal and gracious way. Being spiritually sensitive, they integrate people into a prefigurative community that expresses social holiness in a compelling way.",
+          "The PS has a desire for other believers to be involved in the broader needs of humanity, so it is a classic profile for a social activist or a community organizer. The motivation of the PS is for people to belong to a covenant community, one that is always reaching for a greater cause."
+        ]
+      }
+    },
+    "prophetic_teaching": {
+      "snapshot": {
+        "description": "The Prophet Teacher connects truth with urgency. They communicate powerful ideas with conviction, challenging others to align their thinking with God's greater kingdom purposes."
+      },
+      "detailed": {
+        "shortTitle": "Belief is the means to clear understanding",
+        "description": [
+          "The Prophet Teacher has a compelling sense of personal call and a broad range of understanding. The PT orients their learning and knowledge around a few causes or ideas that they believe God is calling them to. They will tend to focus on ideas that resonate within the communities or organizations that they serve.",
+          "The PT can be a passionate and forceful person who can have a significant impact on how others think and make decisions. The PT has an innate ability to motivate as well as illustrate the ideas and beliefs that they are calling people to. But political savvy might be lacking because the PT can come off as a tad impersonal, demanding, and ideological.",
+          "The motivation of the Prophet Teacher is to communicate and express the message of God’s greater kingdom and purpose."
+        ]
+      }
+    },
+    "evangelistic_apostolic": {
+      "snapshot": {
+        "description": "The Evangelist Apostle is a bold motivator who rallies people to a compelling vision and builds the systems to sustain it. Their drive is to get others involved and positioned for maximum Kingdom impact."
+      },
+      "detailed": {
+        "shortTitle": "I need to go because they need to believe",
+        "description": [
+          "The Evangelist Apostle is primarily concerned about rallying and mobilizing people to a particular vision. As a primary E, they are enthusiastic, and this enthusiasm can be infectious. Because of this, they can be great motivational leaders and are able to recruit people into the cause",
+          "They are also able to build systems and organizations that embody the message and serve their vision, because they have apostolic secondaries. The EA is likely to be a person who is able to have a big influence throughout a community or organization.",
+          "The overarching motivation of the Evangelist Apostle is to get people involved and then make sense of where they should be in the organization. This is one of the ideal church or organization growth profiles."
+        ]
+      }
+    },
+    "evangelistic_prophetic": {
+      "snapshot": {
+        "description": "The Evangelist Prophet combines supernatural urgency with bold storytelling. They challenge people to personal response, calling each one to step into God's Kingdom with conviction and purpose."
+      },
+      "detailed": {
+        "shortTitle": "The great cause is met by great commitment",
+        "description": [
+          "The Evangelist Prophet believes that broader impact happens through individual commitments that advance one person at a time. This person will have a strong commitment to the integrity of the Gospel message itself. The P will inform and qualify the more pragmatically inclined E function",
+          "They will also be wide open to the supernatural elements needed in evangelistic proclamation. They are the “power evangelists.” As a strong and compelling storyteller, they are not afraid to invite responses and involvement in their cause.",
+          "The EP can be very appealing while being confrontational and direct. The Evangelist Prophet is motivated to increase involvement in God’s kingdom."
+        ]
+      }
+    },
+    "evangelistic_shepherding": {
+      "snapshot": {
+        "description": "The Evangelist Shepherd draws people in through care and belonging. With warmth and emotional insight, they help others respond to God's call by leading them into loving, worshipful community."
+      },
+      "detailed": {
+        "shortTitle": "I care, so you will deeply commit",
+        "description": [
+          "The Evangelist Shepherd is committed to love and nurture others and to incorporating people into a flourishing, good-news community. The ES tends to be a person with high emotional intelligence; they are able to get big personal buy-in from those around them.",
+          "As a natural recruiter and people-person, the ES cares for and leads others to a place of belonging. People must respond to the claim of God on their lives, and care and nurture are a means to that end; the ES ultimately desires belonging and commitment within a worshipping community.",
+          "The motivation of the Shepherd Evangelist is to cultivate a personal relationship in order to lead with love and maturity."
+        ]
+      }
+    },
+    "evangelistic_teaching": {
+      "snapshot": {
+        "description": "The Evangelist Teacher communicates with clarity and conviction. Through logical insight and compelling stories, they lead people to thoughtful, lasting responses rooted in truth."
+      },
+      "detailed": {
+        "shortTitle": "Understanding is the vehicle for responding",
+        "description": [
+          "The Evangelist Teacher is the person who can make a good, logical case to foster involvement in the movement and alignment to its message (in the church’s case, the Gospel). Because of the secondary T function, the ET will likely have a good grasp of ideas, pop culture, and current ideas.",
+          "She/he is likely to be an articulate and persuasive storyteller who can lead others to meaningful commitments and causes. As a natural apologist for a cause, the ET will not shortcut around intellectual problems and the doubts that people might be experiencing.",
+          "The motivation of the Evangelist Teacher is that a personal response to God is essential, and one must understand in order to have meaningful involvement in the cause."
+        ]
+      }
+    },
+    "shepherding_apostolic": {
+      "snapshot": {
+        "description": "The Shepherd Apostle builds communities that love well and live on mission. They disciple others to grow in maturity and extend the Kingdom through relational impact and credible witness."
+      },
+      "detailed": {
+        "shortTitle": "I go because they need to be loved",
+        "description": [
+          "The Shepherd Apostle understands the need to extend God’s kingdom, but is also convinced that this must be done for the sake of the maturity, growth, and integrity of God’s people. Therefore, the SA focuses on discipling and coaching people in the context of community, so that they, in turn, can be credible ambassadors of Christ.",
+          "The SA recognizes that as people grow in love and integrity as disciples, they will engage naturally beyond the confines of their social group. They understand that every activity of the faith community should have implications beyond the local organization. If involved in church planting, they will start and develop caring communities that have impact because of the loving witness of the community itself.",
+          "They have a strong sense of the unity of God’s people and are excellent in moving the organization forward without divisiveness. The motivation of the Shepherd Apostle is to see a loving community become an infectious movement for human flourishing. As a primary pastor, the SA will have a loving disposition without losing a sense of mission beyond the confines of the local gathering."
+        ]
+      }
+    },
+    "shepherding_prophetic": {
+      "snapshot": {
+        "description": "The Shepherd Prophet blends deep compassion with a call to holy living. They lead communities toward faithfulness, worship, and justice, loving people by calling them to God's ways"
+      },
+      "detailed": {
+        "shortTitle": "Because I love people, I love them with God’s love",
+        "description": [
+          "The Shepherd Prophet believes that the community’s true purposes are found in pilgrimage (journey), worship, and faithfulness. As an S with a secondary P, they will tend to call others to distinctly social and less individualistic forms of holiness.",
+          "The SP will likely have keen insight into human motivations and believe that people find true meaning in a relationship with God through community. They will also have a strong sense of justice and the need for a community to be holy as well as merciful.",
+          "The SP is a very spiritual person, and they put a large emphasis on the community’s role in hearing and experiencing God. Therefore, prayer and worship will always be considered important. The SP believes that gifts are for the edification of the whole Body. The SP is motivated to love people and lead them to a greater experience of God and his cause."
+        ]
+      }
+    },
+    "shepherding_evangelistic": {
+      "snapshot": {
+        "description": "The Shepherd Evangelist draws others into loving, Spirit-filled community. Through care and connection, they invite people into belonging, and into the Gospel lived out together."
+      },
+      "detailed": {
+        "shortTitle": "In the right place for the right care",
+        "description": [
+          "The Shepherd Evangelist is committed to a person’s belonging so they, in turn, might love and care for others, on the assumption that community, when it is done correctly, is itself good news. The impact of the SE will be to create an attractive, dynamic, and caring organization.",
+          "Usually a person with a high emotional intelligence (EQ), the SE will get personally involved with others, lovingly recruiting them into a place of belonging within the greater community. She/he believes that the best interpretation of the Gospel is a community that lives by it (Author: Lesslie Newbigin).",
+          "The Shepherd Evangelist is motivated to draw people into loving relationships, believing that Jesus is made known through community."
+        ]
+      }
+    },
+    "shepherding_teaching": {
+      "snapshot": {
+        "description": "The Shepherd Teacher nurtures people through wisdom and truth. With emotional insight and relational depth, they create spaces where learning leads to growth and wholeness."
+      },
+      "detailed": {
+        "shortTitle": "I explain clearly because I care deeply",
+        "description": [
+          "The Shepherd Teacher views the world through a lens of relationships and community but believes that knowledge and understanding can only be truly developed in community. The ST is one who cares for others with real wisdom and understanding.",
+          "Being people-oriented, they will bring psychological and spiritual insight to the task, taking time to understand human motivations and personal needs. The ST calls to the heart through understanding and teaches in an emotionally rich manner, creating environments where learning and growing are valued.",
+          "The ST cares less about mere information and more about wisdom and relationships. This is a good profile for a psychologist, counselor, or chaplain. The motivation of the ST is to create healthy individuals in the community through wise and informed living."
+        ]
+      }
+    },
+    "teaching_apostolic": {
+      "snapshot": {
+        "description": "The Teacher Apostle connects paradigm-shifting ideas to purpose and mission. They extend truth beyond the local context, equipping others to pioneer with wisdom."
+      },
+      "detailed": {
+        "shortTitle": "We go because there is a need to know",
+        "description": [
+          "The Teacher Apostle extends influence through the communication of ideas that have a broad impact beyond the confines of the local community or organization. As a working theologian and a discipler, the TA believes that an informed faith must undergird all aspects of the ministry and mission.",
+          "Being primarily a teacher, the TA will likely believe that the knowledge of God and of Christ must direct and inform our understanding of the church’s broader purposes and expressions. The Teacher Apostle is able to grapple with significant ideas that can change not only the system but also the world.",
+          "The TA understands the nature of paradigms and how our thinking affects our doing. The TA is thus a philosopher-trainer-activist. The cause is the means of transferring ‘pregnant’ ideas to the world."
+        ]
+      }
+    },
+    "teaching_prophetic": {
+      "snapshot": {
+        "description": "The Teacher Prophet brings clarity to complex truth and calls others to live it out. They connect theology to purpose, inspiring faithful action shaped by deep conviction."
+      },
+      "detailed": {
+        "shortTitle": "Believe with certainty - respond with purpose",
+        "description": [
+          "The Teacher Prophet has a comprehensive and broad-ranging understanding of the world and the challenges we face. The primary T function ensures a significant grasp on the ideas that really matter, and the secondary P function gets to the heart-motivation that encourages adoption of those ideas.",
+          "The TP is motivated to highlight the central claims of Christianity and to explain how this informs our identity, calling, and action. The TP has a dynamic understanding of truth and an urgency to respond to the implications of truth. This is a good profile for a compelling theology or ethics lecturer.",
+          "The Teacher Prophet is motivated to fulfill their calling in the community by developing a systematic comprehension of ways in which things are meant to work."
+        ]
+      }
+    },
+    "teaching_evangelistic": {
+      "snapshot": {
+        "description": "The Teacher Evangelist communicates ideas that resonate. They make truth accessible, using storytelling and training to inspire lasting personal and spiritual growth."
+      },
+      "detailed": {
+        "shortTitle": "I know, therefore I communicate",
+        "description": [
+          "The Teacher Evangelist invites people to a greater sense of understanding of themselves and their world. A natural discipler of people, the TE will be active in training and discipling people using simple and accessible techniques and tools.",
+          "This is a person who is deeply committed to ideas that resonate with people’s personal issues and concerns. The TE is also likely a good communicator who can speak in an accessible way but with depth and appeal.",
+          "The teaching gift, with its grasp of ideas, is made more compelling through the storytelling appeal of the evangelistic gift. For the Teacher Evangelist, understanding is a primary element of all long-term commitments. The TE will be good at explaining the overall rationale of the cause to other people."
+        ]
+      }
+    },
+    "teaching_shepherding": {
+      "snapshot": {
+        "description": "The Teacher Shepherd nurtures understanding through community. They guide others toward wisdom, wholeness, and transformation through relational learning."
+      },
+      "detailed": {
+        "shortTitle": "I understand so I can help others",
+        "description": [
+          "The Teacher Shepherd believes that people need to integrate truth into their lives in order to be mature, functioning human beings who can contribute to society. They put high stock on wisdom and understanding but see that this is best done in ways that enhance community and relationships.",
+          "The TS interprets truth through a lens of personal relationships, community, and growth—truth in and through community. They believe that knowledge is something that is best discovered together, allowing the Christ in others to bring greater understanding. They believe that a witnessing community that lives its truth is the best defense of the Faith.",
+          "Driven by a need to cultivate insight and understanding, the TS will take the time to create dynamic and relational contexts in which transformational learning can take place. The motivation for the TS is personal meaning and grasp, therefore she/he calls others to a greater understanding via meaningful relationships."
+        ]
+      }
+    }
+  }
+}
