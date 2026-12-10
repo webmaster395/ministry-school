@@ -271,12 +271,14 @@ export default async function StudentIdentityPage() {
     : [];
   const chronologicalResults = [...selectedMappResults, ...nonMappIdentityResults, ...dashboard.financeResults, ...lifeLineResults, ...heroesResults]
     .sort((left, right) => new Date(right.completedAt).getTime() - new Date(left.completedAt).getTime());
-  // Mes moteurs devient la publication éditoriale épinglée lorsqu'un véritable
-  // résultat a été publié. MAPP reste ensuite la première publication de test.
+  // Le test des héros reste la publication éditoriale épinglée lorsqu’un résultat
+  // existe. APEST vient immédiatement après, ou devient le premier post si aucun
+  // résultat du test des héros n’est disponible.
   const allResults = [
     ...chronologicalResults.filter((result) => result.kind === "heroes-motors"),
+    ...chronologicalResults.filter((result) => result.kind === "apest"),
     ...chronologicalResults.filter((result) => result.kind === "mapp"),
-    ...chronologicalResults.filter((result) => result.kind !== "mapp" && result.kind !== "heroes-motors"),
+    ...chronologicalResults.filter((result) => result.kind !== "mapp" && result.kind !== "heroes-motors" && result.kind !== "apest"),
   ];
   const visibleTools = tools;
   const accessibleResultKinds = new Set(visibleTools.flatMap(providerKinds));

@@ -222,9 +222,14 @@ test("la publication groupée ne retient que les associations validées et la di
 
 test("Qui je suis n’affiche le post APEST que lorsqu’un résultat existe dans le flux privé", () => {
   const identity = readFileSync("src/app/etudiant/identite/IdentityExperience.tsx", "utf8");
+  const identityPage = readFileSync("src/app/etudiant/identite/page.tsx", "utf8");
   assert.match(identity, /if \(result\.kind === "apest"\)/);
   assert.match(identity, /sensibilites-ministerielles/);
   assert.doesNotMatch(identity, /Aucun résultat APEST/);
+  const heroesOrder = identityPage.indexOf('result.kind === "heroes-motors"');
+  const apestOrder = identityPage.indexOf('result.kind === "apest"', heroesOrder);
+  const mappOrder = identityPage.indexOf('result.kind === "mapp"', apestOrder);
+  assert.ok(heroesOrder >= 0 && apestOrder > heroesOrder && mappOrder > apestOrder);
 });
 
 const directoryStudents = [
