@@ -93,8 +93,10 @@ export async function getApestStudentAccounts(service: SupabaseClient, options: 
 
 export type ApestAdminResult = {
   id: string;
-  importId: string;
-  sourceRow: number;
+  importId: string | null;
+  sourceRow: number | null;
+  sourceType: "imported" | "admin_manual" | "student_declared" | "ministry_school_test";
+  verificationStatus: "pending" | "verified" | "rejected";
   rawName: string;
   firstName: string;
   lastName: string;
@@ -116,8 +118,10 @@ export type ApestAdminResult = {
 
 type ResultRow = {
   id: string;
-  import_id: string;
-  source_row: number;
+  import_id: string | null;
+  source_row: number | null;
+  source_type: ApestAdminResult["sourceType"];
+  verification_status: ApestAdminResult["verificationStatus"];
   raw_name: string;
   participant_first_name: string;
   participant_last_name: string;
@@ -144,7 +148,7 @@ type ResultRow = {
 export async function getApestAdminData() {
   const service = createServiceClient();
   const [{ data: rows, error }, students, { data: imports }, { data: groups }, { data: ministries }, { data: services }] = await Promise.all([
-    service.from("apest_results").select("id,import_id,source_row,raw_name,participant_first_name,participant_last_name,participant_email,score_a,score_p,score_e,score_s,score_t,score_unit,test_date,dominant_codes,secondary_codes,user_id,suggested_user_ids,match_status,match_reason,match_confidence,publication_status,created_at,published_at").order("created_at", { ascending: false }),
+    service.from("apest_results").select("id,import_id,source_row,source_type,verification_status,raw_name,participant_first_name,participant_last_name,participant_email,score_a,score_p,score_e,score_s,score_t,score_unit,test_date,dominant_codes,secondary_codes,user_id,suggested_user_ids,match_status,match_reason,match_confidence,publication_status,created_at,published_at").order("created_at", { ascending: false }),
     getApestStudentAccounts(service),
     service.from("apest_imports").select("id,file_name,row_count,imported_count,duplicate_count,error_count,created_at").order("created_at", { ascending: false }).limit(10),
     service.from("user_lists").select("id,name,category").order("name"),
@@ -157,6 +161,8 @@ export async function getApestAdminData() {
     id: row.id,
     importId: row.import_id,
     sourceRow: row.source_row,
+    sourceType: row.source_type,
+    verificationStatus: row.verification_status,
     rawName: row.raw_name,
     firstName: row.participant_first_name,
     lastName: row.participant_last_name,

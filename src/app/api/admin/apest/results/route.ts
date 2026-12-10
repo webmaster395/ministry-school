@@ -58,6 +58,8 @@ export async function POST(request: Request) {
   const { data: created, error: createError } = await service.from("apest_results").insert({
     import_id: createdImport.id,
     source_row: 2,
+    source_type: "admin_manual",
+    verification_status: "verified",
     source_fingerprint: input.fingerprint,
     raw_name: input.rawName,
     participant_first_name: input.firstName,
@@ -113,7 +115,7 @@ export async function PATCH(request: Request) {
     const eligibleIds = (eligible ?? []).map((row) => row.id);
     if (!eligibleIds.length) return responseError("Aucun résultat associé et validé dans la sélection.");
     const now = new Date().toISOString();
-    const { error } = await service.from("apest_results").update({ publication_status: "published", published_at: now, published_by: viewer.id }).in("id", eligibleIds);
+    const { error } = await service.from("apest_results").update({ publication_status: "published", verification_status: "verified", published_at: now, published_by: viewer.id }).in("id", eligibleIds);
     if (error) return responseError("Publication groupée impossible.", 500);
     await service.from("apest_result_events").insert(eligibleIds.map((id) => ({ result_id: id, action: "published", actor_id: viewer.id, details: { grouped: true } })));
     return Response.json({ updated: eligibleIds.length });
@@ -185,7 +187,7 @@ export async function PATCH(request: Request) {
   if (body.action === "publish") {
     if (!current.user_id || !["automatic", "validated"].includes(current.match_status)) return responseError("Validez d’abord l’association à un compte étudiant.");
     const now = new Date().toISOString();
-    const { error } = await service.from("apest_results").update({ publication_status: "published", published_at: now, published_by: viewer.id }).eq("id", current.id);
+    const { error } = await service.from("apest_results").update({ publication_status: "published", verification_status: "verified", published_at: now, published_by: viewer.id }).eq("id", current.id);
     if (error) return responseError("Publication impossible.", 500);
     await service.from("apest_result_events").insert({ result_id: current.id, action: "published", actor_id: viewer.id });
     return Response.json({ updated: 1 });

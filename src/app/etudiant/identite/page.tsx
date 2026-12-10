@@ -222,6 +222,7 @@ function buildTodoItems(tools: IdentityTool[], completedKinds: Set<string>, prog
     return [{
       key: tool.id,
       appId: tool.id,
+      slug: tool.slug,
       name: tool.postTitle || tool.displayTitle,
       description: tool.postDescription,
       href: graceKind && !external ? graceTestHref(graceKind) : href,
@@ -286,13 +287,22 @@ export default async function StudentIdentityPage() {
   const completedKinds = new Set(visibleResults.map((result) => result.kind));
   const progressByApp = new Map((progress as ToolProgress[]).map((item) => [item.app_id, item]));
   const todoItems = buildTodoItems(visibleTools, completedKinds, progressByApp);
-  const feedItems: IdentityFeedItem[] = [
-    ...todoItems.map((todo) => ({ type: "todo" as const, key: `todo-${todo.key}`, todo })),
-    ...visibleResults.map((result) => ({
+  const todoFeedItems: IdentityFeedItem[] = todoItems.map((todo) => ({ type: "todo" as const, key: `todo-${todo.key}`, todo }));
+  const resultFeedItems: IdentityFeedItem[] = visibleResults.map((result) => ({
       type: "result" as const,
       key: `result-${result.kind}-${result.attemptId ?? result.completedAt}`,
       result,
-    })),
+    }));
+  const pinnedHeroes = resultFeedItems.filter((item) => item.type === "result" && item.result.kind === "heroes-motors");
+  const pinnedApest = [
+    ...resultFeedItems.filter((item) => item.type === "result" && item.result.kind === "apest"),
+    ...todoFeedItems.filter((item) => item.type === "todo" && item.todo.slug === "resultats-apest"),
+  ].slice(0, 1);
+  const feedItems: IdentityFeedItem[] = [
+    ...pinnedHeroes,
+    ...pinnedApest,
+    ...todoFeedItems.filter((item) => item.type !== "todo" || item.todo.slug !== "resultats-apest"),
+    ...resultFeedItems.filter((item) => item.type !== "result" || !["heroes-motors", "apest"].includes(item.result.kind)),
   ];
   const stories = buildStories({
     tools: visibleTools,

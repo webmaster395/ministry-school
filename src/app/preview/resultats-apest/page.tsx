@@ -45,6 +45,8 @@ const results: ApestAdminResult[] = scoreSets.map((scores, index) => {
     id: `preview-result-${index + 1}`,
     importId: "preview-import",
     sourceRow: index + 2,
+    sourceType: "imported",
+    verificationStatus: "verified",
     rawName: names[index],
     firstName: names[index].split(" ")[0],
     lastName: names[index].split(" ").slice(1).join(" "),

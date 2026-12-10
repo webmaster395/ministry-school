@@ -25,6 +25,7 @@ export type IdentityStoryItem = {
 export type IdentityTodoItem = {
   key: string;
   appId: string;
+  slug: string;
   name: string;
   description: string;
   href: string;

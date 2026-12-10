@@ -1,11 +1,14 @@
-import { redirect } from "next/navigation";
-import { getStudentApestResult } from "@/lib/apest/student";
+import { getStudentApestJourneyState, getStudentApestResult } from "@/lib/apest/student";
 import ApestResultExperience from "./ResultExperience";
+import ApestEntryExperience from "./ApestEntryExperience";
 
 export const dynamic = "force-dynamic";
 
 export default async function ApestStudentResultPage() {
-  const result = await getStudentApestResult();
-  if (!result) redirect("/etudiant/identite");
-  return <ApestResultExperience result={result} />;
+  const [result, journey] = await Promise.all([
+    getStudentApestResult(),
+    getStudentApestJourneyState(),
+  ]);
+  if (result) return <ApestResultExperience result={result} />;
+  return <ApestEntryExperience pendingDeclaration={journey.pendingDeclaration} />;
 }
