@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { APEST_CODES, APEST_EDITORIAL, APEST_PROFILES, rankApestScores } from "../src/lib/apest/config.ts";
-import { APEST_PRIVACY_MINIMUM, computeApestAnalytics, EMPTY_APEST_FILTERS, filterApestResults } from "../src/lib/apest/analytics.ts";
+import { APEST_PRIVACY_MINIMUM, computeApestAnalytics, EMPTY_APEST_FILTERS, filterApestResults, summarizeApestResults } from "../src/lib/apest/analytics.ts";
 import { createApestCsv, createApestXlsx } from "../src/lib/apest/export.ts";
 import { matchApestParticipant, normalizeApestText } from "../src/lib/apest/matching.ts";
 import { parseApestRows, readApestWorkbook, suggestApestColumnMapping } from "../src/lib/apest/import.ts";
@@ -244,6 +244,23 @@ test("la publication groupée ne retient que les associations validées et la di
   assert.match(source, /action: "dissociated"/);
 });
 
+test("l’association administrative publie immédiatement le résultat", () => {
+  const source = readFileSync("src/app/api/admin/apest/results/route.ts", "utf8");
+  assert.match(source, /match_reason: "Association validée manuellement"[\s\S]*publication_status: "published"/);
+  assert.match(source, /reason: "validated_association"/);
+});
+
+test("la synchronisation APEST historise les choix et protège les modifications volontaires", () => {
+  const migration = readFileSync("supabase/migrations/20261210210000_apest_ministry_alignment.sql", "utf8");
+  assert.match(migration, /create table if not exists public\.ministry_choice_history/);
+  assert.match(migration, /create table if not exists public\.apest_ministry_state/);
+  assert.match(migration, /manual_override_at is not null/);
+  assert.match(migration, /cardinality\(result_row\.dominant_codes\) > 1/);
+  assert.match(migration, /'tie_choice_required'/);
+  assert.match(migration, /create trigger process_apest_ministry_result/);
+  assert.doesNotMatch(migration, /update public\.apest_results\s+set score_/i);
+});
+
 test("Qui je suis n’affiche le post APEST que lorsqu’un résultat existe dans le flux privé", () => {
   const identity = readFileSync("src/app/etudiant/identite/IdentityExperience.tsx", "utf8");
   const identityStyles = readFileSync("src/app/etudiant/identite/identity.module.css", "utf8");
@@ -279,9 +296,9 @@ const directoryStudents = [
 ];
 
 const analyticalResults = [
-  { id: "r1", importId: "i1", sourceRow: 2, rawName: "Anne Test", firstName: "Anne", lastName: "Test", participantEmail: "anne@test.fr", scores: { A: 40, P: 20, E: 30, S: 10, T: 15 }, scoreUnit: "raw", testDate: "2026-12-01T00:00:00.000Z", dominantCodes: ["A"], secondaryCodes: ["E"], userId: "u1", suggestedUserIds: ["u1"], matchStatus: "validated", matchReason: "Validé", matchConfidence: 1, publicationStatus: "published", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: "2026-12-02T00:00:00.000Z" },
-  { id: "r2", importId: "i1", sourceRow: 3, rawName: "Paul Test", firstName: "Paul", lastName: "Test", participantEmail: "paul@test.fr", scores: { A: 20, P: 20, E: 10, S: 35, T: 35 }, scoreUnit: "raw", testDate: null, dominantCodes: ["S", "T"], secondaryCodes: ["A", "P"], userId: "u2", suggestedUserIds: ["u2"], matchStatus: "automatic", matchReason: "Automatique", matchConfidence: 1, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
-  { id: "r3", importId: "i1", sourceRow: 4, rawName: "Sans Compte", firstName: "Sans", lastName: "Compte", participantEmail: "sans@test.fr", scores: { A: 10, P: 30, E: 20, S: 15, T: 12 }, scoreUnit: "raw", testDate: null, dominantCodes: ["P"], secondaryCodes: ["E"], userId: null, suggestedUserIds: [], matchStatus: "unmatched", matchReason: "Aucun compte", matchConfidence: null, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
+  { id: "r1", importId: "i1", sourceRow: 2, sourceType: "imported", verificationStatus: "verified", rawName: "Anne Test", firstName: "Anne", lastName: "Test", participantEmail: "anne@test.fr", scores: { A: 40, P: 20, E: 30, S: 10, T: 15 }, scoreUnit: "raw", testDate: "2026-12-01T00:00:00.000Z", dominantCodes: ["A"], secondaryCodes: ["E"], userId: "u1", suggestedUserIds: ["u1"], matchStatus: "validated", matchReason: "Validé", matchConfidence: 1, publicationStatus: "published", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: "2026-12-02T00:00:00.000Z" },
+  { id: "r2", importId: "i1", sourceRow: 3, sourceType: "imported", verificationStatus: "verified", rawName: "Paul Test", firstName: "Paul", lastName: "Test", participantEmail: "paul@test.fr", scores: { A: 20, P: 20, E: 10, S: 35, T: 35 }, scoreUnit: "raw", testDate: null, dominantCodes: ["S", "T"], secondaryCodes: ["A", "P"], userId: "u2", suggestedUserIds: ["u2"], matchStatus: "automatic", matchReason: "Automatique", matchConfidence: 1, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
+  { id: "r3", importId: "i1", sourceRow: 4, sourceType: "imported", verificationStatus: "verified", rawName: "Sans Compte", firstName: "Sans", lastName: "Compte", participantEmail: "sans@test.fr", scores: { A: 10, P: 30, E: 20, S: 15, T: 12 }, scoreUnit: "raw", testDate: null, dominantCodes: ["P"], secondaryCodes: ["E"], userId: null, suggestedUserIds: [], matchStatus: "unmatched", matchReason: "Aucun compte", matchConfidence: null, publicationStatus: "draft", createdAt: "2026-12-01T00:00:00.000Z", publishedAt: null },
 ];
 
 test("les filtres de groupe ne dupliquent pas une personne appartenant à plusieurs groupes", () => {
@@ -298,6 +315,17 @@ test("les statistiques incluent les non associés globalement mais pas dans la d
   assert.equal(analytics.tieCount, 1);
   assert.equal(analytics.participationRate, 100);
   assert.equal(APEST_PRIVACY_MINIMUM, 5);
+});
+
+test("les indicateurs distinguent les résultats des personnes uniques", () => {
+  const duplicate = { ...analyticalResults[1], id: "r2-bis" };
+  const pendingVerification = { ...analyticalResults[0], id: "r4", userId: "u4", publicationStatus: "draft", verificationStatus: "pending" };
+  const summary = summarizeApestResults([...analyticalResults, duplicate, pendingVerification]);
+  assert.deepEqual(summary.total, { results: 5, people: 4 });
+  assert.deepEqual(summary.published, { results: 1, people: 1 });
+  assert.deepEqual(summary.pendingPublication, { results: 2, people: 1 });
+  assert.deepEqual(summary.unmatched, { results: 1, people: 1 });
+  assert.deepEqual(summary.review, { results: 1, people: 1 });
 });
 
 test("les exports neutralisent les formules CSV et produisent un classeur XLSX valide", () => {

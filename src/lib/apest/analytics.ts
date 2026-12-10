@@ -39,6 +39,49 @@ function normalized(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr").trim();
 }
 
+export type ApestSummaryMetric = { results: number; people: number };
+export type ApestResultsSummary = {
+  total: ApestSummaryMetric;
+  published: ApestSummaryMetric;
+  pendingPublication: ApestSummaryMetric;
+  unmatched: ApestSummaryMetric;
+  review: ApestSummaryMetric;
+};
+
+function uniquePersonKey(result: ApestAdminResult) {
+  if (result.userId) return `account:${result.userId}`;
+  const identity = `${normalized(result.participantEmail)}|${normalized(result.rawName)}`;
+  return identity === "|" ? `result:${result.id}` : `source:${identity}`;
+}
+
+function metric(rows: ApestAdminResult[]): ApestSummaryMetric {
+  return {
+    results: rows.length,
+    people: new Set(rows.map(uniquePersonKey)).size,
+  };
+}
+
+export function summarizeApestResults(results: ApestAdminResult[]): ApestResultsSummary {
+  const published = results.filter((result) => result.publicationStatus === "published");
+  const pendingPublication = results.filter((result) =>
+    Boolean(result.userId)
+    && result.publicationStatus === "draft"
+    && result.verificationStatus === "verified"
+    && ["automatic", "validated"].includes(result.matchStatus),
+  );
+  const unmatched = results.filter((result) => result.matchStatus === "unmatched");
+  const review = results.filter((result) =>
+    result.matchStatus === "review" || result.verificationStatus === "pending",
+  );
+  return {
+    total: metric(results),
+    published: metric(published),
+    pendingPublication: metric(pendingPublication),
+    unmatched: metric(unmatched),
+    review: metric(review),
+  };
+}
+
 export function studentMatchesApestPopulation(student: ApestAdminStudent, filters: ApestFilters, tab: ApestAdminTab = "all") {
   if (tab === "managers" && student.involvement !== "manager") return false;
   if (tab === "collaborators" && student.involvement !== "collaborator") return false;

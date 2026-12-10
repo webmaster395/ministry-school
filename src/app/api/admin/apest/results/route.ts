@@ -5,7 +5,7 @@ import { parseManualApestInput, type ManualApestInput } from "@/lib/apest/manual
 export const dynamic = "force-dynamic";
 
 type Action = "associate" | "dissociate" | "publish" | "unpublish" | "publishMany" | "update";
-type ManualBody = ManualApestInput & { publishNow?: boolean };
+type ManualBody = ManualApestInput;
 
 function responseError(message: string, status = 400) {
   return Response.json({ error: message }, { status });
@@ -54,7 +54,6 @@ export async function POST(request: Request) {
   }).select("id").single();
   if (importError || !createdImport) return responseError("Impossible de créer la saisie manuelle.", 500);
 
-  const published = body.publishNow === true;
   const { data: created, error: createError } = await service.from("apest_results").insert({
     import_id: createdImport.id,
     source_row: 2,
@@ -82,9 +81,9 @@ export async function POST(request: Request) {
     match_confidence: 1,
     matched_at: now,
     matched_by: viewer.id,
-    publication_status: published ? "published" : "draft",
-    published_at: published ? now : null,
-    published_by: published ? viewer.id : null,
+    publication_status: "published",
+    published_at: now,
+    published_by: viewer.id,
   }).select("id").single();
   if (createError || !created) {
     await service.from("apest_imports").delete().eq("id", createdImport.id);
@@ -94,10 +93,10 @@ export async function POST(request: Request) {
   const events = [
     { result_id: created.id, import_id: createdImport.id, action: "imported", actor_id: viewer.id, details: { manual: true } },
     { result_id: created.id, import_id: createdImport.id, action: "associated", actor_id: viewer.id, details: { userId: student.id, manual: true } },
-    ...(published ? [{ result_id: created.id, import_id: createdImport.id, action: "published", actor_id: viewer.id, details: { manual: true } }] : []),
+    { result_id: created.id, import_id: createdImport.id, action: "published", actor_id: viewer.id, details: { manual: true, automatic: true } },
   ];
   await service.from("apest_result_events").insert(events);
-  return Response.json({ id: created.id, published }, { status: 201 });
+  return Response.json({ id: created.id, published: true }, { status: 201 });
 }
 
 export async function PATCH(request: Request) {
@@ -171,10 +170,13 @@ export async function PATCH(request: Request) {
     const { data: student } = await service.from("profiles").select("id,role,deactivated,is_test_account").eq("id", body.userId).maybeSingle();
     if (!student || !["student", "admin"].includes(student.role) || student.deactivated || student.is_test_account) return responseError("Ce compte Ministry School n’est pas disponible.");
     const now = new Date().toISOString();
-    const { error } = await service.from("apest_results").update({ user_id: student.id, match_status: "validated", match_reason: "Association validée manuellement", matched_at: now, matched_by: viewer.id, publication_status: "draft", published_at: null, published_by: null }).eq("id", current.id);
+    const { error } = await service.from("apest_results").update({ user_id: student.id, match_status: "validated", match_reason: "Association validée manuellement", match_confidence: 1, matched_at: now, matched_by: viewer.id, verification_status: "verified", publication_status: "published", published_at: now, published_by: viewer.id }).eq("id", current.id);
     if (error) return responseError("Association impossible.", 500);
-    await service.from("apest_result_events").insert({ result_id: current.id, action: "associated", actor_id: viewer.id, details: { previousUserId: current.user_id, userId: student.id, unpublished: current.publication_status === "published" } });
-    return Response.json({ updated: 1 });
+    await service.from("apest_result_events").insert([
+      { result_id: current.id, action: "associated", actor_id: viewer.id, details: { previousUserId: current.user_id, userId: student.id, automaticallyPublished: true } },
+      { result_id: current.id, action: "published", actor_id: viewer.id, details: { automatic: true, reason: "validated_association" } },
+    ]);
+    return Response.json({ updated: 1, published: true });
   }
 
   if (body.action === "dissociate") {

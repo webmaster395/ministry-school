@@ -8,6 +8,7 @@ import { getViewer } from "@/lib/data/viewer";
 async function assertSuperAdmin() {
   const viewer = await getViewer();
   if (!viewer?.roles.superAdmin) throw new Error("Action réservée à la Super administration.");
+  return viewer;
 }
 
 export type MemberActionResult = {
@@ -22,17 +23,19 @@ export async function updateMemberProfile(
   _previous: MemberActionResult,
   formData: FormData,
 ): Promise<MemberActionResult> {
-  await assertSuperAdmin();
+  const viewer = await assertSuperAdmin();
   const userId = String(formData.get("user_id") ?? "").trim();
   const fullName = String(formData.get("full_name") ?? "").trim();
   if (!userId || !fullName) return { success: false, error: "Le nom de l’étudiant est obligatoire." };
   const service = createServiceClient();
-  const { error } = await service.from("profiles").update({
-    full_name: fullName,
-    gender: String(formData.get("gender") ?? "").trim() || null,
-    ministry_id: String(formData.get("ministry_id") ?? "").trim() || null,
-    preferred_day: String(formData.get("preferred_day") ?? "").trim() || null,
-  }).eq("id", userId);
+  const { error } = await service.rpc("admin_update_member_profile", {
+    p_user: userId,
+    p_full_name: fullName,
+    p_gender: String(formData.get("gender") ?? "").trim() || null,
+    p_ministry: String(formData.get("ministry_id") ?? "").trim() || null,
+    p_preferred_day: String(formData.get("preferred_day") ?? "").trim() || null,
+    p_actor: viewer.id,
+  });
   if (error) return { success: false, error: `La fiche n’a pas pu être enregistrée : ${error.message}` };
   revalidatePath(`/gestion/admin/membres/${userId}`);
   revalidatePath("/gestion/admin");

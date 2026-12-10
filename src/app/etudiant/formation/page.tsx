@@ -7,7 +7,8 @@ import MinistryLabels from "@/components/MinistryLabels";
 import FormSubmitButton from "@/components/FormSubmitButton";
 import { getMinistry, MINISTRIES } from "@/lib/ministry";
 import { MINISTRY_PROFILES, MINISTRY_RESOURCES } from "@/lib/ministry-content";
-import { changeMinistry } from "./actions";
+import { APEST_PROFILES, type ApestCode } from "@/lib/apest/config";
+import { acknowledgeApestMinistryNotice, changeMinistry } from "./actions";
 
 type Tab = "decouvrir" | "choix" | "programme";
 
@@ -28,6 +29,22 @@ const descriptions: Record<string, string> = {
 };
 
 const ORDER = ["apotre", "prophete", "evangeliste", "pasteur", "docteur"];
+const APEST_MINISTRY_SLUGS: Record<ApestCode, string> = {
+  A: "apotre",
+  P: "prophete",
+  E: "evangeliste",
+  S: "pasteur",
+  T: "docteur",
+};
+
+type ApestMinistryNotice = {
+  resultId: string;
+  previousMinistryId: string | null;
+  appliedMinistryId: string | null;
+  dominantCodes: ApestCode[];
+  noticeKind: "evolved" | "discovered" | "tie";
+  noticeStatus: "pending" | "choice_required";
+};
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -40,9 +57,9 @@ const RESOURCE_ICONS = {
 export default async function StudentFormationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ onglet?: string }>;
+  searchParams: Promise<{ onglet?: string; modifier?: string }>;
 }) {
-  const { onglet } = await searchParams;
+  const { onglet, modifier } = await searchParams;
   // On arrive sur « Mon choix » : c'est la sensibilité de la personne qui compte en premier.
   // Sans choix, cet onglet présente les cinq sensibilités pour aider à choisir.
   const tab: Tab = onglet === "decouvrir" || onglet === "programme" ? onglet : "choix";
@@ -52,10 +69,12 @@ export default async function StudentFormationPage({
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [{ data: ministries }, { data: profile }] = await Promise.all([
+  const [{ data: ministries }, { data: profile }, { data: rawNotice }] = await Promise.all([
     supabase.from("ministries").select("id, slug, name").order("name"),
     supabase.from("profiles").select("ministry_id").eq("id", user!.id).single(),
+    supabase.rpc("student_apest_ministry_notice"),
   ]);
+  const ministryNotice = rawNotice as ApestMinistryNotice | null;
 
   const mine = (ministries ?? []).find((m) => m.id === profile?.ministry_id) ?? null;
   const info = getMinistry(mine?.slug);
@@ -148,6 +167,9 @@ export default async function StudentFormationPage({
 
   const choice = (
     <div className="space-y-8">
+      {ministryNotice ? (
+        <ApestPathNotice notice={ministryNotice} ministries={ministries ?? []} />
+      ) : null}
       <section className="overflow-hidden rounded-lg border border-border bg-background">
         <div className="grid lg:grid-cols-[1fr_340px]">
           <div className="p-6 sm:p-7">
@@ -166,7 +188,7 @@ export default async function StudentFormationPage({
                 </span>
               )}
 
-              <details className="group relative" open={!mine}>
+              <details id="modifier-sensibilite" className="group relative" open={!mine || modifier === "1"}>
                 <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] text-muted transition hover:text-foreground">
                   <Pencil size={16} strokeWidth={1.7} />
                   {mine ? "Modifier ma sensibilité" : "Choisir ma sensibilité"}
@@ -364,6 +386,90 @@ export default async function StudentFormationPage({
 
       {tab === "decouvrir" ? discover : tab === "choix" ? choice : program}
     </div>
+  );
+}
+
+function ApestPathNotice({
+  notice,
+  ministries,
+}: {
+  notice: ApestMinistryNotice;
+  ministries: Array<{ id: string; slug: string; name: string }>;
+}) {
+  const previous = ministries.find((ministry) => ministry.id === notice.previousMinistryId);
+  const applied = ministries.find((ministry) => ministry.id === notice.appliedMinistryId);
+  const previousLabel = previous ? getMinistry(previous.slug)?.adjective ?? previous.name : "ta sensibilité précédente";
+  const appliedLabel = applied ? getMinistry(applied.slug)?.adjective ?? applied.name : "ta nouvelle sensibilité";
+  const dominantMinistries = notice.dominantCodes
+    .map((code) => ({
+      code,
+      profile: APEST_PROFILES[code],
+      ministry: ministries.find((item) => item.slug === APEST_MINISTRY_SLUGS[code]),
+    }))
+    .filter((item): item is typeof item & { ministry: { id: string; slug: string; name: string } } => Boolean(item.ministry));
+
+  if (notice.noticeKind === "tie") {
+    return (
+      <section className="overflow-hidden rounded-lg border border-border bg-background p-6 sm:p-8">
+        <p className="label text-[11px] tracking-[0.12em] text-muted">TON RÉSULTAT APEST</p>
+        <h2 className="font-title mt-3 text-[28px] leading-tight text-foreground">
+          Choisis ton parcours ministériel
+        </h2>
+        <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-muted">
+          Tes résultats révèlent plusieurs sensibilités dominantes : {dominantMinistries.map((item) => item.profile.shortLabel).join(", ")}. Aucune hiérarchie n&apos;est créée entre elles. Choisis celle que tu souhaites développer dans ton parcours Ministry School.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {dominantMinistries.map(({ code, profile, ministry }) => (
+            <form key={code} action={changeMinistry}>
+              <input type="hidden" name="ministry_id" value={ministry.id} />
+              <button
+                type="submit"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground px-5 text-sm font-semibold text-foreground transition hover:bg-foreground hover:text-on-accent"
+              >
+                <MinistryPicto slug={ministry.slug} size={17} />
+                Choisir la sensibilité {profile.shortLabel}
+              </button>
+            </form>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  const evolved = notice.noticeKind === "evolved";
+  return (
+    <section className="overflow-hidden rounded-lg border border-border bg-background p-6 sm:p-8">
+      <p className="label text-[11px] tracking-[0.12em] text-muted">TON RÉSULTAT APEST</p>
+      <h2 className="font-title mt-3 text-[28px] leading-tight text-foreground">
+        {evolved ? "Ton parcours ministériel évolue" : "Découvre ton parcours ministériel"}
+      </h2>
+      {evolved ? (
+        <div className="mt-4 max-w-[780px] space-y-3 text-[16px] leading-relaxed text-muted">
+          <p>
+            Tu avais initialement choisi la sensibilité <strong className="text-foreground">{previousLabel}</strong>. Les résultats de ton test APEST révèlent une sensibilité dominante <strong className="text-foreground">{appliedLabel}</strong>.
+          </p>
+          <p>Ton parcours ministériel a donc été actualisé en fonction de tes résultats.</p>
+          <p>Tu peux choisir de poursuivre les formations associées à cette sensibilité jusqu&apos;à la fin de ton parcours Ministry School afin de la développer davantage, ou sélectionner une autre sensibilité dans laquelle tu souhaites grandir.</p>
+        </div>
+      ) : (
+        <div className="mt-4 max-w-[780px] space-y-3 text-[16px] leading-relaxed text-muted">
+          <p>
+            À la lumière des résultats de ton test APEST, nous t&apos;avons proposé un parcours de formation correspondant à ta sensibilité dominante : <strong className="text-foreground">{appliedLabel}</strong>.
+          </p>
+          <p>Tu peux poursuivre dans cette sensibilité pour la développer davantage ou choisir une autre sensibilité dans laquelle tu souhaites grandir.</p>
+        </div>
+      )}
+      <div className="mt-6 flex flex-wrap gap-3">
+        <form action={acknowledgeApestMinistryNotice}>
+          <button type="submit" className="min-h-11 rounded-full bg-foreground px-5 text-sm font-semibold text-on-accent">
+            Poursuivre dans cette sensibilité
+          </button>
+        </form>
+        <Link href="/etudiant/formation?modifier=1#modifier-sensibilite" className="inline-flex min-h-11 items-center rounded-full border border-foreground px-5 text-sm font-semibold text-foreground">
+          Modifier ma sensibilité
+        </Link>
+      </div>
+    </section>
   );
 }
 

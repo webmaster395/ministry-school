@@ -14,12 +14,26 @@ export async function changeMinistry(formData: FormData) {
   const ministryId = formData.get("ministry_id") as string;
   if (!ministryId) return;
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({ ministry_id: ministryId })
-    .eq("id", user.id);
+  const { error } = await supabase.rpc("set_my_ministry_choice", {
+    p_ministry: ministryId,
+  });
 
   if (error) throw new Error("Le changement de sensibilité a échoué : " + error.message);
 
+  revalidatePath("/etudiant", "layout");
+}
+
+/** Confirme le parcours proposé après la publication du résultat APEST. */
+export async function acknowledgeApestMinistryNotice() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Non authentifié");
+
+  const { error } = await supabase.rpc("acknowledge_apest_ministry_notice");
+  if (error) throw new Error("La confirmation du parcours a échoué : " + error.message);
+
+  revalidatePath("/etudiant/formation");
   revalidatePath("/etudiant", "layout");
 }
