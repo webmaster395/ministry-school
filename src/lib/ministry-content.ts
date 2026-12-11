@@ -65,9 +65,11 @@ export const MINISTRY_RESOURCES: MinistryResource[] = [
     href: "/etudiant/formation?onglet=decouvrir",
   },
   {
-    title: "Découvrir sa sensibilité avec l'APEST",
-    description: "Un questionnaire pour mieux identifier sa sensibilité ministérielle.",
-    action: "Commencer",
+    title: "Découvrir mon profil APEST",
+    description:
+      "Identifie tes sensibilités ministérielles, découvre tes forces et les dimensions de ton ministère à développer.",
+    action: "",
     icon: "heart",
+    href: "/etudiant/identite/sensibilites-ministerielles",
   },
 ];
