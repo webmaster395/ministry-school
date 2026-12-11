@@ -54,6 +54,27 @@ test("les publications de résultats conservent le moteur natif ou historique", 
   assert.match(experience, /\/apps\/profil-mapp\/test\/\$\{result\.attemptId\}\/resultat\$\{resultQuery\.size/);
 });
 
+test("Charlotte peut relancer MAPP sans masquer son résultat historique", () => {
+  const page = read("src/app/etudiant/identite/page.tsx");
+
+  assert.match(page, /viewer\.id === "92c1c71c-5b0b-4d57-9168-fbc2a7ef377a"/);
+  assert.match(page, /nativeMappResults\.length === 0/);
+  assert.match(page, /selectedMappResults\.length > 0/);
+  assert.match(page, /name: "Refaire mon profil MAPP"/);
+  assert.match(page, /href: "\/apps\/profil-mapp\/commencer"/);
+  assert.match(page, /\.\.\.remainingMappResults,[\s\S]*?\.\.\.\(mappRetakeFeedItem \? \[mappRetakeFeedItem\] : \[\]\)/);
+});
+
+test("la suppression MAPP demandée reste limitée aux quatre tentatives de Rose-Alice", () => {
+  const migration = read("supabase/migrations/20261211083000_remove_requested_rose_mapp_attempts.sql");
+
+  assert.match(migration, /expected 4 exact attempts/);
+  assert.match(migration, /47ee269c-4da2-407a-8b2f-def3b787c45d/);
+  assert.match(migration, /primary_code = 'C'/);
+  assert.match(migration, /secondary_code = 'S'/);
+  assert.match(migration, /deleted_attempts <> 4/);
+});
+
 test("la jauge recadre la galerie unique Mes résultats", () => {
   const experience = read("src/app/etudiant/identite/IdentityExperience.tsx");
 

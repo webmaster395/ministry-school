@@ -288,6 +288,27 @@ export default async function StudentIdentityPage() {
   const progressByApp = new Map((progress as ToolProgress[]).map((item) => [item.app_id, item]));
   const todoItems = buildTodoItems(visibleTools, completedKinds, progressByApp);
   const todoFeedItems: IdentityFeedItem[] = todoItems.map((todo) => ({ type: "todo" as const, key: `todo-${todo.key}`, todo }));
+  const mappRetakeFeedItem: IdentityFeedItem | null = viewer.id === "92c1c71c-5b0b-4d57-9168-fbc2a7ef377a"
+    && nativeMappResults.length === 0
+    && selectedMappResults.length > 0
+    ? {
+        type: "todo",
+        key: "todo-profil-mapp-retake",
+        todo: {
+          key: "profil-mapp-retake",
+          appId: "profil-mapp-retake",
+          slug: "profil-mapp-retake",
+          name: "Refaire mon profil MAPP",
+          description: "Réalise un nouveau test sans supprimer ton résultat actuel.",
+          href: "/apps/profil-mapp/commencer",
+          imageUrl: "/apps/profil-mapp/images/profile-cards/moise-hero-hd-v2.webp",
+          category: "Profil MAPP",
+          importance: "recommended",
+          order: 1,
+          external: false,
+        },
+      }
+    : null;
   const resultFeedItems: IdentityFeedItem[] = visibleResults.map((result) => ({
       type: "result" as const,
       key: `result-${result.kind}-${result.attemptId ?? result.completedAt}`,
@@ -298,11 +319,14 @@ export default async function StudentIdentityPage() {
     ...resultFeedItems.filter((item) => item.type === "result" && item.result.kind === "apest"),
     ...todoFeedItems.filter((item) => item.type === "todo" && item.todo.slug === "resultats-apest"),
   ].slice(0, 1);
+  const remainingMappResults = resultFeedItems.filter((item) => item.type === "result" && item.result.kind === "mapp");
   const feedItems: IdentityFeedItem[] = [
     ...pinnedHeroes,
     ...pinnedApest,
     ...todoFeedItems.filter((item) => item.type !== "todo" || item.todo.slug !== "resultats-apest"),
-    ...resultFeedItems.filter((item) => item.type !== "result" || !["heroes-motors", "apest"].includes(item.result.kind)),
+    ...remainingMappResults,
+    ...(mappRetakeFeedItem ? [mappRetakeFeedItem] : []),
+    ...resultFeedItems.filter((item) => item.type !== "result" || !["heroes-motors", "apest", "mapp"].includes(item.result.kind)),
   ];
   const stories = buildStories({
     tools: visibleTools,
