@@ -199,6 +199,18 @@ function accountStatus(gender: "homme" | "femme" | null | undefined) {
   return gender === "femme" ? "Aimée" : gender === "homme" ? "Aimé" : "Aimé·e";
 }
 
+const ministrySensitivityLabels: Record<string, string> = {
+  apotre: "Apostolique",
+  prophete: "Prophétique",
+  evangeliste: "Évangéliste",
+  pasteur: "Pastorale",
+  docteur: "Doctorale",
+};
+
+function selectedMinistryLabel(slug: string | null | undefined) {
+  return slug ? ministrySensitivityLabels[slug] ?? null : null;
+}
+
 function graceTestHref(kind: "fruit" | "gifts" | "skills") {
   return {
     fruit: "/etudiant/identite/fruit-de-lesprit",
@@ -354,7 +366,7 @@ export default async function StudentIdentityPage() {
   return <IdentityExperience
     userId={viewer.id}
     fullName={viewer.fullName || dashboard.profile.firstName || "Mon identité"}
-    status={accountStatus(dashboard.profile.gender)}
+    status={selectedMinistryLabel(viewer.ministrySlug) ?? accountStatus(dashboard.profile.gender)}
     avatarUrl={viewer.avatarUrl}
     studentCount={dashboard.metrics.studentCount}
     months={monthsTogether(dashboard.profile.memberSince)}
